@@ -1,13 +1,15 @@
-# ABIPTOM — Digital Agency Website
+# ABIPTOM | Digital Agency Website & Core
 
-> Full-stack digital agency website for ABIPTOM SARL, a technology and creative agency based in Bissau, Guinea-Bissau. Built with Next.js 16, TypeScript, and an immersive dark cinematic design system.
+> Public website and restricted internal management area for ABIPTOM SARL, a technology and creative agency based in Bissau, Guinea-Bissau. Built with Next.js 16.4.6, TypeScript and a dark design with gold accents.
 
 [![Live Site](https://img.shields.io/badge/Live-abiptom.gw-F5B800?style=flat&logo=vercel&logoColor=black)](https://abiptom.gw)
-[![Next.js](https://img.shields.io/badge/Next.js-16.1.1-000?logo=nextdotjs)](https://nextjs.org)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.6-000?logo=nextdotjs)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38BDF8?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
-![ABIPTOM Homepage](./docs/images/homepage.png)
+![ABIPTOM homepage with the interactive team gallery](./docs/images/homepage.jpg)
+
+[Visit the website](https://www.abiptom.gw) · [Explore the blog](https://www.abiptom.gw/blog) · [Restricted access](https://www.abiptom.gw/login)
 
 ---
 
@@ -18,12 +20,15 @@ ABIPTOM SARL ("Guardião das Novas Tecnologias") is a full-service digital agenc
 The site features an immersive, dark cinematic design inspired by award-winning agencies, with smooth scrolling, custom cursor interactions, text splitting animations, and a gold (#F5B800) accent colour palette that reflects the ABIPTOM brand identity.
 
 **Key highlights:**
-- 20+ pages covering services, portfolio, blog, careers, and contact
-- AI chatbot powered by Google Gemini API
-- CMS-driven blog via Contentful
-- Supabase integration for auth, storage, and media
-- Full SEO setup with sitemap, Open Graph, and structured metadata
-- Comprehensive security headers and rate limiting
+
+- Public website and ABIPTOM Core on the same domain, with separate public and restricted layouts
+- Interactive gallery of 16 team members, with Atchutchi initially centred
+- Accessible homepage news carousel with automatic playback and manual controls
+- Editorial blog with featured news, search, category and topic filters
+- Published local articles remain available when Contentful is not configured or unavailable
+- Animated branded chat mascot and Gemini assistant with bounded requests and fallback contact options
+- Existing Supabase authentication, records and role-based access retained
+- SEO metadata, sitemap, RSS feed, security headers and rate limiting
 
 ---
 
@@ -33,10 +38,11 @@ The site features an immersive, dark cinematic design inspired by award-winning 
 
 | Technology | Purpose |
 |---|---|
-| [Next.js 16.1.1](https://nextjs.org) | React framework (App Router, SSG/SSR) |
+| [Next.js 16.4.6](https://nextjs.org) | React framework (App Router, SSG/SSR) |
 | [TypeScript 5](https://typescriptlang.org) | Type safety |
 | [Tailwind CSS 3.4](https://tailwindcss.com) | Utility-first styling |
-| [shadcn/ui](https://ui.shadcn.com) | Accessible component primitives |
+| [shadcn/ui](https://ui.shadcn.com) | Accessible interface and carousel primitives |
+| [Embla Carousel 8.5](https://www.embla-carousel.com) | Homepage news carousel and touch navigation |
 | [Radix UI](https://radix-ui.com) | Headless UI components (20+ primitives) |
 | [Framer Motion 12](https://framer.com/motion) | Declarative animations |
 | [GSAP 3.14](https://gsap.com) | ScrollTrigger and timeline animations |
@@ -48,8 +54,8 @@ The site features an immersive, dark cinematic design inspired by award-winning 
 | Technology | Purpose |
 |---|---|
 | [Supabase](https://supabase.com) | Auth, PostgreSQL, Storage (media uploads) |
-| [Contentful](https://contentful.com) | Headless CMS for blog content |
-| [Google Gemini](https://ai.google.dev) | AI chatbot (Gemini 2.5 Flash, 2.0 Flash, 1.5 Flash) |
+| [Contentful](https://contentful.com) | Optional CMS source merged with published local articles |
+| [Google Gemini](https://ai.google.dev) | AI assistant with configured model fallback |
 | [EmailJS](https://emailjs.com) | Transactional email (contact + careers forms) |
 | [Nodemailer](https://nodemailer.com) | Server-side email fallback |
 | [Zod](https://zod.dev) | Schema validation |
@@ -68,8 +74,10 @@ The site features an immersive, dark cinematic design inspired by award-winning 
 
 | Font | Usage |
 |---|---|
-| Playfair Display | Display headings (serif) |
-| Inter | Body text and UI (sans-serif) |
+| Barlow Condensed | Display and section headings |
+| Barlow | Body text and interface |
+
+Fonts are served locally from `assets/fonts` using `next/font/local`.
 
 ---
 
@@ -87,15 +95,17 @@ The site features an immersive, dark cinematic design inspired by award-winning 
 
 ### Homepage
 
-- **Hero section** with animated background GIF, text splitting word-by-word, social media icons, and dual CTAs
-- **Services grid** with 9 interactive cards (hover gold border + arrow animation)
-- **About preview** with company description and image
-- **Crawling line** (infinite marquee) listing services
-- **Portfolio preview** with hover overlays and category labels
-- **Testimonial slider** with editorial dark design
-- **Client logos carousel** (38 SVG logos, grayscale → colour on hover)
-- **Blog preview** pulling latest posts from Contentful
-- **CTA section** with WhatsApp integration
+- **Team-led hero** with a clear service message, quotation CTA and project shortcut
+- **Interactive team gallery** with 16 dark-background portraits, Atchutchi initially at the centre, Emerson and Clayton beside him, pointer movement, drag, arrow controls and a return-to-centre button
+- **Project preview** linking to three case studies and the full portfolio
+- **Services overview** with six entry points and a link to the complete services page
+- **About preview** using the photograph of three ABIPTOM colleagues working together
+- **Client logos carousel** with 42 logos, consistent spacing, no white cards and grayscale-to-colour hover or focus states
+- **News carousel** in “Por dentro dos projectos.” with seven published articles, eight-second automatic playback, previous/next controls, indicators and a play/pause button
+- **Accessible playback** pauses on hover, keyboard focus, drag, hidden tabs and when the carousel is outside the viewport. Reduced-motion users navigate manually without slide animation
+- **Contact CTA** with quotation and WhatsApp links
+
+The homepage news source is `lib/data/published-blog-posts.ts`. The partnership article is deliberately placed first without being duplicated.
 
 ### Services (`/servicos`)
 
@@ -116,11 +126,17 @@ The site features an immersive, dark cinematic design inspired by award-winning 
 
 ### Blog (`/blog`)
 
-- Contentful CMS integration for dynamic blog posts
-- Sidebar with categories and tags
-- Search and filtering functionality
-- Dark editorial card design with gold category labels
-- Individual article pages with rich text rendering
+![ABIPTOM editorial blog with the featured partnership article](./docs/images/blog.jpg)
+
+- **Editorial opening** with “Por dentro da ABIPTOM.” and one featured article
+- **Featured partnership news** covering one year of collaboration with 1XBET, dated 1 September 2026
+- **Responsive article grid** with one, two or three columns and clear dates, categories and reading times
+- **Combined search and filters** using `q`, `categoria` and `tag` in the URL, plus normalised pagination through `page`
+- **Clear and empty states** for searches with no matches, with accessible labels and visible keyboard focus
+- **Resilient content loading** renders published local articles first, then merges additional Contentful posts by slug through `/api/blog/posts`
+- **Article pages**, sitemap and RSS continue to expose the published stories
+
+Local articles are defined in `lib/data/published-blog-posts.ts`, with the partnership content in `lib/data/partnership-news.ts`. Contract files, fees and private contractual details are not published.
 
 ### Contact (`/contacto`)
 
@@ -141,13 +157,16 @@ The site features an immersive, dark cinematic design inspired by award-winning 
 ### About (`/quem-somos`)
 
 - Company overview with asymmetric image layout
-- Animated metrics (10+ years, 200+ projects, 50+ clients, 11 specialists)
-- Mission, Vision, Values section with gold top borders
-- Team grid with 11 members and circular photos
+- Company metrics and a Mission, Vision and Values section
+- Team grid with 16 members and consistent dark-background portraits
+- Updated profiles include Ianna Silva, Nancy Da Costa, Adjania Iaia Gomes and José Bondi
+- Shared team photograph matches the homepage About section
 
 ### AI Chatbot
 
-- Google Gemini API with model fallback chain (Gemini 2.5 Flash → 2.0 Flash → 1.5 Flash)
+- Google Gemini API with the model fallback list defined in `lib/chat/chatbot-config.ts`
+- Black and gold ABIPTOM mascot with the logo on its chest, floating and blinking animations, and reduced-motion support
+- Client requests support cancellation and a 24-second timeout, with an 18-second server deadline for model attempts
 - Full ABIPTOM context injected via system prompt (services, contacts, clients, pricing rules)
 - Quick action buttons for common queries
 - Inline lead capture form when quotation intent is detected
@@ -157,8 +176,16 @@ The site features an immersive, dark cinematic design inspired by award-winning 
 
 ### Admin
 
-- `/admin/chat` — Chatbot configuration panel
-- `/admin/supabase-test` — Supabase connection testing
+- **Restricted access** through `/login`, linked from the public header
+- **Integrated ABIPTOM Core** under `/admin` and `/staff`, retaining the `ca`, `dg`, `coord` and `staff` roles
+- **Management modules** for users, clients, invoices, projects, payroll, HR/contracts, expenses, stock, tasks, messages, dividends, reports and settings
+- **Dark frosted interface** with shared components, charts and a wider Users table
+- **Account activation controls** in user management, subject to the existing permissions
+- **Separate layouts and styles** for the public website and Core, with independent Tailwind compilation
+- **Separate service configuration** for public-site and Core Supabase connections. Existing databases and records are reused
+- **Review mode** disables real login, writes, scheduled jobs and Core database access in local reviews and Vercel Preview deployments
+
+Keep production credentials on the existing production project. Never run seeds, migrations or restore operations as part of a visual or documentation release.
 
 ---
 
@@ -175,6 +202,8 @@ The site features an immersive, dark cinematic design inspired by award-winning 
 - As a **visitor**, I can **filter portfolio by category** so that I **find relevant projects quickly**
 - As a **visitor**, I can **read blog articles** so that I **stay informed about ABIPTOM's work and insights**
 - As a **visitor**, I can **learn about the team** so that I **know who will be working on my project**
+- As a **visitor**, I can **browse, pause or swipe the homepage news** so that I **discover articles at my own pace**
+- As a **visitor**, I can **combine search, category and topic filters** so that I **find relevant articles and share the filtered URL**
 
 ### Potential Client
 
@@ -190,7 +219,8 @@ The site features an immersive, dark cinematic design inspired by award-winning 
 
 ### Admin
 
-- As an **admin**, I can **publish blog posts via Contentful** so that I **keep the blog updated without code changes**
+- As an **admin**, I can **sign in through the public website** so that I **access the internal modules allowed by my existing role**
+- As an **admin**, I can **maintain local published articles or use the Contentful integration** so that I **keep the blog updated**
 - As an **admin**, I can **upload media via Supabase** so that I **manage portfolio images and assets**
 
 </details>
@@ -201,67 +231,63 @@ The site features an immersive, dark cinematic design inspired by award-winning 
 
 ### Project Structure
 
-```
+```text
 abiptom-website/
-├── app/                          # Next.js App Router
-│   ├── layout.tsx                # Root layout (fonts, providers, analytics)
-│   ├── template.tsx              # Page transition wrapper
-│   ├── page.tsx                  # Homepage
-│   ├── globals.css               # Global styles + design tokens
-│   ├── design-tokens.css         # CSS custom properties
-│   ├── sitemap.ts                # Dynamic sitemap generation
-│   ├── quem-somos/               # About page
-│   ├── servicos/                 # Services (main + 9 subpages)
-│   ├── portfolio/                # Portfolio with filters
-│   ├── blog/                     # Blog listing + article pages
-│   ├── contacto/                 # Contact form
-│   ├── trabalhe-conosco/         # Careers form
-│   ├── admin/                    # Admin pages (chat config, supabase test)
-│   ├── api/                      # API routes
-│   │   ├── chat/                 # AI chatbot endpoint
-│   │   ├── contact/              # Contact form handler
-│   │   ├── careers/              # Careers form handler
-│   │   ├── upload/               # Supabase media upload
-│   │   ├── blog/                 # Blog posts from Contentful
-│   │   ├── contentful-webhook/   # CMS webhook handler
-│   │   └── revalidate/           # ISR revalidation
-│   └── rss.xml/                  # RSS feed
-├── components/                   # Shared components
-│   ├── ui/                       # shadcn/ui primitives (30+ components)
-│   ├── chat-bot/                 # Chatbot system (6 components)
-│   ├── site-header.tsx           # Fixed header + fullscreen nav
-│   ├── site-footer.tsx           # Footer with logo + links
-│   ├── hero-section.tsx          # Hero with animated background
-│   ├── smooth-scroll.tsx         # Lenis wrapper
-│   ├── custom-cursor.tsx         # Animated cursor
-│   ├── preloader.tsx             # Loading animation
-│   ├── page-noize.tsx            # Grain texture overlay
-│   ├── text-splitter.tsx         # Word/char animation
-│   ├── crawling-line.tsx         # Infinite marquee
-│   ├── animated-section.tsx      # Scroll reveal
-│   ├── video-embed.tsx           # Video with play button
-│   ├── service-card.tsx          # Service card component
-│   ├── testimonial-slider.tsx    # Testimonial carousel
-│   └── client-logos.tsx          # Logo marquee (38 clients)
-├── lib/                          # Utilities and configuration
-│   ├── chat/                     # Chatbot types, config, conversation manager
-│   ├── contentful/               # Contentful client + rich text renderer
-│   ├── supabase/                 # Supabase client + storage helpers
-│   ├── rate-limit.ts             # In-memory rate limiter
-│   └── utils.ts                  # cn() and shared utilities
-├── utils/supabase/               # Supabase SSR helpers (browser, server, middleware)
-├── hooks/                        # Custom React hooks
-├── middleware.ts                 # Security headers, CSP, Supabase session
+├── app/
+│   ├── (public)/                # Public layout, homepage and agency pages
+│   │   ├── page.tsx             # Homepage and published news source
+│   │   ├── blog/                # Editorial listing and [slug] article pages
+│   │   ├── quem-somos/          # About and team profiles
+│   │   ├── servicos/            # Services and dedicated service pages
+│   │   ├── portfolio/           # Portfolio with filters
+│   │   ├── contacto/            # Contact form
+│   │   └── trabalhe-conosco/    # Careers
+│   ├── (core)/                  # Separate restricted layout
+│   │   ├── (auth)/              # Login and password recovery pages
+│   │   ├── admin/               # Internal management modules
+│   │   ├── staff/               # Staff workspace
+│   │   └── auth/                # Authentication callbacks
+│   ├── api/                     # Public and protected API routes
+│   ├── globals.css              # Public styles
+│   ├── design-tokens.css        # Brand tokens
+│   ├── sitemap.ts               # Sitemap
+│   └── rss.xml/                 # RSS feed
+├── components/
+│   ├── blog/                    # BlogIndex, search and article rendering
+│   ├── chat-bot/                # Assistant and animated mascot
+│   ├── ui/                      # shadcn/ui and Embla carousel primitives
+│   ├── home-news-carousel.tsx   # Accessible automatic news carousel
+│   ├── team-gallery.tsx         # Pointer, touch and keyboard team gallery
+│   ├── hero-section.tsx         # Team-led homepage hero
+│   ├── client-logos.tsx         # Normalised grayscale/colour logo strip
+│   ├── site-header.tsx          # Public navigation and login entry
+│   └── site-footer.tsx          # Public footer
+├── core/                        # Core components, styles, auth and data logic
+├── lib/
+│   ├── data/                    # Published posts and partnership article
+│   ├── blog-index.ts            # Search, filters and pagination rules
+│   ├── team-gallery.ts          # Team order and movement helpers
+│   ├── brand-fonts.ts           # Locally served Barlow fonts
+│   ├── chat/                    # Assistant configuration and request handling
+│   ├── contentful/              # Optional CMS integration
+│   └── supabase/                # Public-site Supabase helpers
+├── utils/supabase/              # Public-site SSR authentication helpers
+├── assets/fonts/                # Local font files and licences
 ├── public/
-│   ├── images/                   # Static images
-│   │   ├── clients/              # 38 client logo SVGs
-│   │   ├── team/                 # Team member photos
-│   │   ├── portfolio/            # Portfolio project images
-│   │   └── servicos/             # Service page images
-│   └── robots.txt                # Crawler directives
-├── tailwind.config.ts            # Extended theme (Obys design system)
-├── next.config.mjs               # Next.js config (images, CSP, rewrites)
-└── playwright.config.ts          # E2E test configuration
+│   ├── core-assets/             # Compiled Core stylesheet
+│   └── images/
+│       ├── blog/                # Article photography
+│       ├── chat/                # Branded mascot
+│       ├── clients/             # 42 client logos
+│       └── team/                # Group photo and dark portraits
+├── checks/                      # Security, content and regression checks
+├── scripts/                     # Review server and separate Core CSS build
+├── docs/images/                 # Current public-site screenshots
+├── proxy.ts                     # Route isolation, sessions and security headers
+├── vercel.json                  # Existing scheduled job configuration
+├── tailwind.config.ts           # Public theme
+├── next.config.mjs              # Next.js configuration
+└── playwright.config.ts         # E2E configuration
 ```
 
 ### API Endpoints
@@ -274,7 +300,8 @@ abiptom-website/
 | `/api/contact` | POST | Contact form handler with EmailJS |
 | `/api/careers` | POST | Careers form handler with EmailJS |
 | `/api/upload` | POST | Authenticated media upload to Supabase |
-| `/api/blog/posts` | GET | Blog posts from Contentful (1min revalidation) |
+| `/api/blog/posts` | GET | Published local posts merged with Contentful, deduplicated by slug (60-second revalidation) |
+| `/api/users` | GET | Protected Core user listing, requires an authorised session |
 | `/api/contentful-webhook` | POST | Contentful webhook for ISR revalidation |
 | `/api/revalidate` | POST, GET | On-demand ISR revalidation |
 | `/rss.xml` | GET | RSS feed (XML) |
@@ -282,13 +309,13 @@ abiptom-website/
 
 ### Security
 
-- **Content Security Policy (CSP)** — strict policy with nonces for scripts
-- **HSTS** — HTTP Strict Transport Security enabled
-- **X-Frame-Options** — DENY to prevent clickjacking
-- **CSRF protection** — JWT-based tokens on all forms
-- **Rate limiting** — in-memory limiter per IP per endpoint
-- **Input validation** — Zod schemas on all form submissions
-- **CORS** — origin validation on API routes
+- **Content Security Policy (CSP)** with separate public/Core policies and request nonces for Core scripts
+- **HSTS**: HTTP Strict Transport Security enabled
+- **Frame protection** configured separately for public and restricted routes
+- **CSRF protection**: JWT-based tokens on all forms
+- **Rate limiting**: in-memory limiter per IP per endpoint
+- **Input validation**: Zod schemas on all form submissions
+- **CORS**: origin validation on API routes
 
 ---
 
@@ -314,17 +341,17 @@ The site uses a custom design system inspired by [Obys Agency](https://obys.agen
 
 | Class | Size | Font |
 |---|---|---|
-| `heading-hero` | clamp(3rem, 8vw, 8.75rem) | Playfair Display |
-| `heading-section` | clamp(2.5rem, 7vw, 8.75rem) | Playfair Display |
-| `heading-subsection` | clamp(1.5rem, 3vw, 2.5rem) | Playfair Display |
-| `body-large` | clamp(1.125rem, 2vw, 1.75rem) | Inter |
-| `body-base` | clamp(1rem, 1.2vw, 1.125rem) | Inter |
-| `text-label` | clamp(0.75rem, 1vw, 0.875rem) | Inter (uppercase) |
+| `heading-hero` | clamp(3rem, 8vw, 8.75rem) | Barlow Condensed |
+| `heading-section` | clamp(2.5rem, 7vw, 8.75rem) | Barlow Condensed |
+| `heading-subsection` | clamp(1.5rem, 3vw, 2.5rem) | Barlow Condensed |
+| `body-large` | clamp(1.125rem, 2vw, 1.75rem) | Barlow |
+| `body-base` | clamp(1rem, 1.2vw, 1.125rem) | Barlow |
+| `text-label` | clamp(0.75rem, 1vw, 0.875rem) | Barlow (uppercase) |
 
 ### Animation
 
-- **Default easing:** `cubic-bezier(.3, .86, .36, .95)` — 350ms
-- **Page easing:** `cubic-bezier(.4, 0, 0, 1)` — 1500ms
+- **Default easing:** `cubic-bezier(.3, .86, .36, .95)`: 350ms
+- **Page easing:** `cubic-bezier(.4, 0, 0, 1)`: 1500ms
 - `prefers-reduced-motion` respected in all animation components
 
 ---
@@ -336,7 +363,7 @@ The site uses a custom design system inspired by [Obys Agency](https://obys.agen
 - **Open Graph metadata** with images for social sharing
 - **Twitter Card** metadata (summary_large_image)
 - **RSS feed** at `/rss.xml`
-- **Font optimisation** via `next/font/google` with `display: "swap"`
+- **Local font optimisation** via `next/font/local` with `display: "swap"`
 - **Image optimisation** via `next/image` with AVIF/WebP formats
 - **Lazy loading** on non-critical images
 - **Contentful webhook** for ISR revalidation (blog content updates without rebuilds)
@@ -358,18 +385,32 @@ npm run test:report   # Show test report
 
 Configured browsers: Chromium, Firefox, WebKit, plus mobile viewports (Pixel 5, iPhone 12).
 
+### Release Checks
+
+```bash
+npm run test:security       # Security, published content and blog filter checks
+npm run build               # Builds the public site and separate Core CSS
+npm run preview             # Starts the built site in isolated review mode
+npm run test:preview        # HTTP checks against the running review server
+```
+
+`npm run preview` listens on `127.0.0.1:3000` by default. Set `ABIPTOM_REVIEW_PORT` to use another local port. The review server removes external-service variables and blocks real writes and Core data access. It is a visual review environment, not a real authentication test.
+
 ### Manual Testing Checklist
 
-| Feature | Expected | Status |
-|---|---|---|
-| Homepage loads with animations | Hero, services, portfolio visible | ✅ |
-| Navigation menu opens/closes | Fullscreen overlay with links | ✅ |
-| Contact form submits | CAPTCHA validates, email sent | ✅ |
-| Chatbot responds | AI answers about services | ✅ |
-| Portfolio filters work | Items animate when filtering | ✅ |
-| Video play buttons work | YouTube iframe replaces thumbnail | ✅ |
-| Mobile responsive | All pages adapt to mobile viewport | ✅ |
-| Reduced motion | Animations disabled when preferred | ✅ |
+| Feature | Expected |
+|---|---|
+| Homepage team gallery | Atchutchi initially centred, pointer/drag/arrow navigation works |
+| Homepage news | Seven articles, eight-second playback, arrows, indicators and pause work |
+| News accessibility | Hover/focus stops playback, reduced motion uses manual controls |
+| Blog | Featured article appears once, remaining articles form a responsive grid |
+| Blog filters | Search, category and topic combine in the URL, clear and empty states work |
+| Partnership article | Date remains 1 September 2026, three supplied photos, no contract amounts |
+| Public assistant | Responds or shows the contact fallback, mascot honours reduced motion |
+| Restricted routes | Anonymous `/admin/users` redirects to login and `/api/users` returns 401 |
+| Mobile layout | No horizontal overflow, news supports touch navigation |
+
+The December 2026 blog/carousel release passed 77 security and content checks, 24 preview HTTP checks, TypeScript, targeted ESLint and a production build before approval. Browser checks covered desktop, mobile, automatic playback, pause, keyboard controls, indicators and drag. These checks do not replace a full authenticated Core regression run.
 
 ---
 
@@ -377,7 +418,7 @@ Configured browsers: Chromium, Firefox, WebKit, plus mobile viewports (Pixel 5, 
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 20.9+ (use the version configured for the Vercel project)
 - npm or pnpm
 
 ### Local Development
@@ -388,21 +429,18 @@ git clone https://github.com/atchutchi/abiptom-website.git
 cd abiptom-website
 
 # Install dependencies
-npm install
+npm ci
 
-# Create environment file
-cp .env.example .env.local
-# Fill in the values (see Environment Variables below)
+# For an isolated visual review without production credentials
+npm run dev:review
 
-# Run development server
-npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). For real integration work, use a separate test environment and the variable names in `.env.integration.example`.
 
 ### Environment Variables
 
-Create `.env.local` with these variables:
+The following names belong to the public-site integration. Core uses separate names listed in `.env.integration.example`, including `NEXT_PUBLIC_CORE_SUPABASE_URL`, `NEXT_PUBLIC_CORE_SUPABASE_ANON_KEY`, `CORE_SUPABASE_SERVICE_ROLE_KEY`, `CORE_DATABASE_URL` and `CORE_DATABASE_DIRECT_URL`. Do not substitute one connection for the other or copy production credentials into a review environment.
 
 ```env
 # Supabase
@@ -435,23 +473,20 @@ REVALIDATE_SECRET=
 NEXT_PUBLIC_GA_MEASUREMENT_ID=
 
 # Site
-NEXT_PUBLIC_SITE_URL=https://abiptom.gw
+NEXT_PUBLIC_SITE_URL=https://www.abiptom.gw
 ```
 
 ### Deploy to Vercel
 
-```bash
-# Install Vercel CLI
-npm i -g vercel
+Production uses the existing `abiptom-website` project in the `atchutchis-projects` team. The production branch is `master`, serving [www.abiptom.gw](https://www.abiptom.gw).
 
-# Deploy
-vercel
+1. Create a `codex/` branch and run the relevant checks.
+2. Review the Vercel Preview deployment. Preview mode disables real Core access and writes.
+3. Obtain approval for the tested visual changes.
+4. Merge the approved commit into `master` through a pull request.
+5. Wait for the matching production deployment to reach `READY` and verify the live pages and access guards.
 
-# Production deploy
-vercel --prod
-```
-
-Configure environment variables in the Vercel dashboard under Project Settings → Environment Variables.
+Keep the existing environment variables, Supabase connections and scheduled jobs. Visual and documentation changes do not require migrations, seeds, a new database or a restore. If code needs to be rolled back, revert the deployment without overwriting newer records.
 
 ### Available Scripts
 
@@ -462,18 +497,25 @@ Configure environment variables in the Vercel dashboard under Project Settings �
 | `npm run start` | Start production server |
 | `npm run lint` | Run ESLint |
 | `npm run test` | Run Playwright tests |
-| `npm run supabase:init` | Run Supabase migration script |
+| `npm run test:security` | Run security, content and blog logic checks |
+| `npm run test:core` | Run Core unit tests |
+| `npm run dev:review` | Develop an isolated visual review without production integrations |
+| `npm run preview` | Serve the built site in isolated review mode |
+| `npm run test:preview` | Verify HTTP isolation of the running review server |
+| `npm run supabase:init` | Migration helper, never part of routine visual releases |
 | `npm run contentful:webhook` | Setup Contentful webhook |
 
 ---
 
 ## Future Development
 
-- [ ] Dynamic blog article pages with `[slug]` routing from Contentful
+- [x] Published article pages with `[slug]` routing and optional Contentful integration
+- [x] Editorial blog with search, category/topic filters and featured news
+- [x] Accessible automatic homepage news carousel
+- [x] Public website and restricted Core access on the same domain
 - [ ] Multi-language support (Portuguese / French / English) via `next-intl`
 - [ ] Client dashboard for project tracking
 - [ ] Online payment integration for service packages
-- [ ] Supabase database migrations for structured data
 - [ ] Lighthouse CI integration in deployment pipeline
 - [ ] Newsletter subscription with email automation
 - [ ] Portfolio case study detail pages
@@ -493,23 +535,23 @@ rm -rf ~/.npm/_cacache
 npm install --cache /tmp/npm-cache-temp
 ```
 
-### Font weight 300 not available for Playfair Display
+### Blog appears empty without Contentful
 
-**Problem:** Build fails with "Unknown weight 300 for font Playfair Display."
+**Problem:** Treating the CMS as the only content source hides published articles when credentials are missing or the request fails.
 
-**Solution:** Removed weight 300 from font configuration. Available weights: 400, 500, 600, 700, 800, 900.
+**Solution:** Keep `publishedBlogPosts` as the initial source. `/api/blog/posts` merges CMS entries by slug and falls back to local posts. Check the listing, homepage carousel and individual article routes after a release.
 
-### Sitemap routes mismatch
+### Login is disabled on a Preview deployment
 
-**Problem:** `app/sitemap.ts` contains route paths (e.g., `/servicos/web-design`) that don't match actual page routes (e.g., `/servicos/desenvolvimento-web`).
+**Problem:** A Vercel Preview or isolated local review displays a disabled login form.
 
-**Status:** Known issue — sitemap should be updated to reflect actual route structure.
+**Solution:** This is intentional. Review mode does not connect to the real Core database or execute writes. Validate real authentication only in an authorised test or production environment, without disabling review isolation.
 
 ### Gemini API model availability
 
 **Problem:** Primary AI model (Gemini 2.5 Flash) may be temporarily unavailable or reach rate limits on the free tier.
 
-**Solution:** The chatbot implements a fallback chain across 3 Gemini models. If all fail, it displays a friendly message directing users to WhatsApp.
+**Solution:** The chatbot tries the models in `lib/chat/chatbot-config.ts` within a bounded deadline. If they fail, it displays the contact fallback. Use the existing server-side `GEMINI_API_KEY` and never expose it in browser code.
 
 </details>
 
@@ -520,7 +562,7 @@ npm install --cache /tmp/npm-cache-temp
 - **Design inspiration:** [Obys Agency](https://obys.agency)
 - **UI components:** [shadcn/ui](https://ui.shadcn.com) by [@shadcn](https://twitter.com/shadcn)
 - **Icons:** [Lucide](https://lucide.dev)
-- **Fonts:** [Google Fonts](https://fonts.google.com) (Playfair Display, Inter)
+- **Fonts:** [Google Fonts](https://fonts.google.com) (Barlow, Barlow Condensed, served locally)
 - **Smooth scroll:** [Lenis](https://lenis.darkroom.engineering) by Darkroom
 - **CMS:** [Contentful](https://contentful.com)
 - **Database & Auth:** [Supabase](https://supabase.com)
@@ -537,7 +579,7 @@ This project is proprietary software owned by ABIPTOM, SARL.
 ---
 
 <p align="center">
-  <strong>ABIPTOM</strong> — Guardião das Novas Tecnologias<br>
+  <strong>ABIPTOM</strong>: Guardião das Novas Tecnologias<br>
   Bairro Ajuda IA Fase, Bissau, Guiné-Bissau<br>
   <a href="https://abiptom.gw">abiptom.gw</a> · <a href="mailto:info@abiptom.gw">info@abiptom.gw</a> · <a href="https://wa.me/245966865331">+245 966 865 331</a>
 </p>
