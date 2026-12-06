@@ -108,6 +108,6 @@ export const FALLBACK_MESSAGE =
   "Peço desculpa, estou com dificuldades técnicas de momento. Podes contactar-nos directamente pelo WhatsApp (+245 966 865 331) ou email (info@abiptom.gw). A nossa equipa terá todo o gosto em ajudar-te!"
 
 export const GEMINI_MODELS = [
-  "gemini-3.5-flash-lite",
   "gemini-2.5-flash",
+  "gemini-3.5-flash-lite",
 ] as const

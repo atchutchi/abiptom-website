@@ -13,7 +13,7 @@ const getGeminiClient = (): GoogleGenAI | null => {
     console.warn("[Chat] No GEMINI_API_KEY found in environment variables")
     return null
   }
-  return new GoogleGenAI({ apiKey: key, httpOptions: { timeout: 8_000, retryOptions: { attempts: 1 } } })
+  return new GoogleGenAI({ apiKey: key })
 }
 
 const sanitizeInput = (input: string): string =>
@@ -48,7 +48,10 @@ const tryModel = async (
   } catch (err) {
     console.error(
       `[Chat] Model ${model} failed:`,
-      err instanceof Error ? err.name : "UpstreamError"
+      {
+        name: err instanceof Error ? err.name : 'UpstreamError',
+        status: err && typeof err === 'object' && 'status' in err && typeof err.status === 'number' ? err.status : undefined,
+      }
     )
     return null
   }
