@@ -14,99 +14,97 @@ const team = [
   {
     name: "Atchutchi Ferreira",
     role: "CEO e Gestor de Projetos",
-    image: "/images/team/atchtchi.jpg",
+    image: "/images/team/portraits-dark/atchutchi.webp",
     bio: "Fundador da Empresa, Especialista em TI, Full Stack Developer e Gestor de projetos, com mais de 10 anos de experiência profissional.",
   },
   {
     name: "Clayton da Cruz L.J. Correia",
     role: "Chief Technology Officer (CTO)",
-    image: "/images/team/clayton.jpg",
+    image: "/images/team/portraits-dark/clayton.webp",
     bio: "Co Fundador da Abiptom, com mais de 15 anos de experiência em desenvolvimento de software, infraestruturas digitais e gestão de sistemas.",
   },
   {
     name: "Emerson Demésio Mendes",
     role: "Director Geral",
-    image: "/images/team/emerson.jpg",
+    image: "/images/team/portraits-dark/emerson.webp",
     bio: "Economista altamente qualificado, com formação em Economia com especialização em Finanças e Crédito.",
   },
   {
     name: "Sweline J. Mota Sambú",
     role: "Coordenadora Administrativa e Operações, Relações Institucionais e Jurista",
-    image: "/images/team/sweline.jpeg",
+    image: "/images/team/portraits-dark/sweline.webp",
     bio: "Responsável pela coordenação administrativa e operacional da ABIPTOM, assegurando também as relações institucionais e o apoio jurídico. Licenciada em Direito, com pós-graduações em Direito Bancário e Direito Penal Ambiental.",
   },
   {
     name: "Valbert Valentim",
     role: "Assistente Administrativo",
-    image: "/images/team/valbert.jpeg",
+    image: "/images/team/portraits-dark/valbert.webp",
     bio: "O suporte organizacional da ABIPTOM, garantindo que cada processo interno decorra com eficiência e precisão, responsável pelo apoio administrativo e logístico.",
   },
   {
     name: "Arianna Duarte",
     role: "Gestora de Marketing e B2B",
-    image: "/images/team/arianna.jpg",
+    image: "/images/team/portraits-dark/arianna.webp",
     bio: "Lidera a implementação de estratégias comerciais, gestão de redes sociais e captação de novos clientes.",
   },
   {
     name: "Alison Okica",
     role: "Host de Social Media",
-    image: "/images/team/alison.jpeg",
+    image: "/images/team/portraits-dark/alison.webp",
     bio: "A energia e a voz por trás das campanhas digitais da ABIPTOM, com carisma e presença cativante, representa as marcas em frente às câmaras e participa na criação de roteiros e conteúdos.",
   },
   {
     name: "Brinsan da Costa",
     role: "Host de Social Media e Criadora de Conteúdo",
-    image: "/images/team/brinsan-da-costa.jpg",
+    image: "/images/team/portraits-dark/brinsan.webp",
     bio: "Apresentadora, criadora de conteúdo e influenciadora digital. Traz experiência em entrevistas, rádio, publicidade e campanhas para marcas, com mais de 4.7M gostos no TikTok e 111.5k seguidores.",
   },
   {
     name: "Adjania Iaia Gomes",
-    role: "Host de Social Media",
-    image: "/images/team/adjania-iaia-gomes.jpg",
+    role: "Jornalista e Especialista em Comunicação",
+    image: "/images/team/portraits-dark/adjania.webp",
     bio: "Profissional de Comunicação e Jornalismo, com experiência em apresentação, produção de conteúdos, mediação pública e gestão de redes sociais. Reforça a presença das marcas em vídeo, eventos e campanhas digitais.",
   },
   {
     name: "Ianna Silva",
     role: "Host de Social Media",
-    image: "/images/team/ianna-silva.webp",
-    imagePosition: "center top",
+    image: "/images/team/portraits-dark/ianna.webp",
     bio: "Com um sorriso contagiante, carisma e uma personalidade cativante, Ianna traz uma nova energia às nossas campanhas, representando as marcas em frente às câmaras e participando activamente na criação de vídeos promocionais, campanhas publicitárias e conteúdos para redes sociais.",
   },
   {
     name: "Nancy Da Costa",
     role: "Host de Social Media",
-    image: "/images/team/nancy-da-costa.webp",
-    imagePosition: "center top",
+    image: "/images/team/portraits-dark/nancy.webp",
     bio: "Com um sorriso contagiante, carisma e uma energia positiva, Nancy traz entusiasmo e dedicação para representar as marcas em frente às câmaras, participando na criação de vídeos, campanhas publicitárias e conteúdos para redes sociais.",
   },
   {
     name: "Amelissa Barreto Duarte",
     role: "Designer Gráfico",
-    image: "/images/team/amelissa.svg",
+    image: "/images/team/portraits-dark/amelissa.webp",
     bio: "Responsável por dar forma e cor às ideias da ABIPTOM, com um olhar apurado para o detalhe e paixão pelo design, transforma conceitos em peças visuais marcantes.",
   },
   {
     name: "Carlos Rittos dos Santos",
     role: "Designer Gráfico",
-    image: "/images/team/carlos-rittos-dos-santos.jpeg",
+    image: "/images/team/portraits-dark/carlos.webp",
     bio: "Especialista em design editorial, identidade visual e conteúdos digitais, com domínio avançado das ferramentas Adobe.",
   },
   {
     name: "Abdul Karim",
     role: "Designer Gráfico",
-    image: "/images/team/abdul.jpeg",
+    image: "/images/team/portraits-dark/abdul.webp",
     bio: "Criativo e versátil, traz uma visão contemporânea ao design da ABIPTOM, aliando sensibilidade estética e domínio técnico na criação de identidades visuais, materiais gráficos e conteúdos digitais de impacto.",
   },
   {
     name: "José",
     role: "Videomaker",
-    image: "/images/team/jose_new.jpeg",
+    image: "/images/team/portraits-dark/jose.webp",
     bio: "Responsável pela captação e edição de conteúdos audiovisuais para projetos institucionais e promocionais.",
   },
   {
     name: "Milano Ornélio Clussé",
     role: "Criador de Conteúdo e Videomaker",
-    image: "/images/team/milano.png",
+    image: "/images/team/portraits-dark/milano.webp",
     bio: "Responsável pela criação de conteúdos e produção audiovisual, contribuindo para campanhas, projectos institucionais e comunicação digital da ABIPTOM.",
   },
 ]
@@ -282,7 +280,7 @@ const AboutPage = () => {
                         alt={member.name}
                         className="object-cover"
                         src={member.image}
-                        style={{ objectPosition: "imagePosition" in member ? member.imagePosition : undefined }}
+                        style={{ objectPosition: "center top" }}
                         fill
                         sizes="96px"
                       />

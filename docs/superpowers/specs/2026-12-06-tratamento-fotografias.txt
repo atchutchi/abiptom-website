@@ -1,0 +1,15 @@
+Tratamento das fotografias da equipa ABIPTOM
+
+Método: ferramenta integrada ImageGen, escolhida depois de o utilizador confirmar edição generativa para uniformizar os fundos. A ferramenta Adobe não conseguiu iniciar e não editou ficheiros.
+
+Destino dos derivados: public/images/team/portraits-dark, 16 ficheiros WebP. Os originais do repositório e o folheto do Emerson foram preservados. Não foi aplicada correcção ao aspecto das pessoas no código. A edição generativa pode introduzir diferenças de pormenor, pelo que a versão de teste permite rever os retratos antes de qualquer publicação.
+
+Prompt comum dos 15 retratos depois da primeira amostra:
+
+Edit only the background of the supplied staff portrait photograph. Replace ALL scenery, wall, furniture, other people and any background writing with an evenly lit solid neutral charcoal background #222222. It must match a professional staff directory where every portrait has the SAME completely plain charcoal background. No objects, no pattern, no glow, no gradient, no text. Preserve the original main person's exact identity, face proportions, facial features, skin colour, expression, hair, glasses if present, clothing including logos, hands and pose. Do not beautify, slim, redraw the face or change clothing. Preserve hair strands, shoulders and garment edges with a natural cutout and no light halo. Keep the original framing and portrait aspect ratio. Only replace the background. Return one edited photograph.
+
+Prompt da primeira amostra:
+
+Edit only the background of this exact supplied portrait photograph for a staff website. Replace the existing light wall with a perfectly uniform solid neutral charcoal background #222222, no gradient, no texture, no objects, no halo. The person must be pixel-faithful to the original photograph: preserve the exact face, facial features, expression, natural skin colour, beard, glasses, reflection in glasses, body, hands, black clothes and pose. Do not redraw, beautify, retouch, relight, sharpen, or change any part of the person. Preserve all fine beard and hair edges. Keep the original aspect ratio and composition. This is precise background replacement, not creation of a new portrait. Return one edited photograph.
+
+Verificação: folha de contacto dos 16 resultados inspeccionada. Confirmar no navegador a identificação, os fundos, o enquadramento e o título da Adjania. Conservar a produção actual até aprovação do utilizador.

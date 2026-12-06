@@ -1,0 +1,73 @@
+.hero {
+  overflow: hidden;
+  background: #0a0a0a;
+  color: #ffffff;
+  padding: 112px 0 0;
+}
+
+.hero :where(p, span, div, a, button, h1, h2) { color: inherit; }
+.intro { position: relative; z-index: 1; text-align: center; padding: 0 24px; }
+.eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 15px; }
+.heading { font-family: var(--font-display); font-weight: 600; font-size: clamp(3.2rem, 5.5vw, 5rem); line-height: 0.98; letter-spacing: -0.025em; text-wrap: balance; }
+.headingLead { display: block; font-family: var(--font-display); font-size: 0.64em; font-weight: 400; line-height: 1.15; margin-bottom: 1px; }
+.description { max-width: 560px; margin: 19px auto 20px; font-size: 15px; line-height: 1.5; color: #b7b3aa; text-wrap: pretty; }
+.primaryAction { display: inline-flex; align-items: center; justify-content: center; gap: 19px; padding: 7px 7px 7px 22px; min-height: 46px; border: 1px solid #f5b800; border-radius: 999px; background: #f5b800; color: #0a0a0a; font-size: 14px; font-weight: 500; transition: background 180ms ease, color 180ms ease; }
+.primaryAction > span { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 50%; background: #0a0a0a14; }
+.primaryAction:hover { background: #ffd04b; }
+.primaryAction:hover > span { background: #f5b800; color: #0a0a0a; }
+.hero a:focus-visible, .hero button:focus-visible, .stage:focus-visible { outline: 2px solid #f5b800; outline-offset: 5px; }
+
+.gallery { --portrait-width: clamp(128px, 14.3vw, 210px); --portrait-step: calc(var(--portrait-width) + 14px); margin-top: 12px; }
+.stage { position: relative; max-width: 1800px; margin: auto; height: clamp(250px, 27vw, 355px); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
+.portraits { position: absolute; inset: 0; perspective: 1250px; list-style: none; margin: 0; padding: 0; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); }
+.portrait { position: absolute; top: 53%; left: 50%; width: var(--portrait-width); aspect-ratio: 3 / 4; margin-left: calc(var(--portrait-width) / -2); transform-origin: center; will-change: transform; }
+.portrait figure { position: relative; width: 100%; height: 100%; border-radius: 9px; overflow: hidden; background: #222222; isolation: isolate; box-shadow: 0 2px 4px #0a0a0a12; }
+.portrait img { pointer-events: none; }
+.caption { position: absolute; inset: auto 0 0; padding: 42px 13px 15px; background: linear-gradient(transparent, #0a0a0ad9); color: #fff; }
+.caption .memberName { display: block; color: #fff; font-size: clamp(11px, 1.07vw, 15px); line-height: 1.2; font-weight: 600; text-wrap: balance; }
+.caption .memberRole { display: block; color: #fff; opacity: 0.88; font-size: clamp(9px, 0.82vw, 11px); line-height: 1.3; margin-top: 5px; }
+.galleryFooter { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1120px; margin: 0 auto; padding: 2px 28px 17px; }
+.instructions { color: #aaa69c; font-size: 12px; line-height: 1.5; }
+.touchHint { display: none; }
+.galleryControls { display: flex; gap: 5px; align-items: center; }
+.galleryControls button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; height: 44px; min-width: 44px; background: transparent; border: 1px solid #ffffff29; border-radius: 50%; transition: background 150ms ease, border-color 150ms ease; }
+.galleryControls .reset { gap: 7px; border-radius: 999px; padding: 0 13px; font-size: 12px; }
+.galleryControls button:hover { background: #222222; border-color: #ffffff66; }
+.services { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1120px; margin: 0 auto; padding: 22px 28px 32px; border-top: 1px solid #ffffff29; }
+.services a { text-align: center; padding: 0 26px; }
+.services a + a { border-left: 1px solid #ffffff29; }
+.services h2 { display: flex; align-items: center; justify-content: center; gap: 7px; font-family: var(--font-body); font-size: 14px; font-weight: 600; margin-bottom: 8px; line-height: 1.3; }
+.services p { font-size: 12px; line-height: 1.5; color: #aaa69c; max-width: 270px; margin: auto; }
+.services a:hover h2 { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 640px) {
+  .hero { padding-top: 104px; }
+  .eyebrow { font-size: 9px; letter-spacing: 0.12em; }
+  .heading { font-size: clamp(2.9rem, 11.5vw, 4rem); }
+  .headingLead { font-size: 0.61em; }
+  .description { font-size: 14px; max-width: 320px; margin: 17px auto 19px; }
+  .desktopBreak { display: none; }
+  .gallery { margin-top: 14px; }
+  .stage { height: 242px; }
+  .portrait { top: 52%; }
+  .caption { padding: 36px 9px 11px; }
+  .galleryFooter { flex-direction: column; gap: 8px; padding: 0 20px 22px; }
+  .galleryControls { gap: 9px; }
+  .services { padding: 22px 24px 26px; gap: 18px; grid-template-columns: 1fr; }
+  .services a { padding: 0; }
+  .services a + a { border: 0; }
+  .services h2 { margin-bottom: 3px; }
+  .services p { max-width: 290px; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .mouseHint { display: none; }
+  .touchHint { display: inline; }
+  .stage { cursor: grab; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *, .hero *::before, .hero *::after { animation: none !important; transition: none !important; }
+  .portrait { will-change: auto; }
+  .stage { cursor: default; }
+}
