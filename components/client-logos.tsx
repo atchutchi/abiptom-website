@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import styles from './client-logos.module.css'
 
 const staticLogos = [
   { src: "/images/clients/unicef.svg", name: "UNICEF" },
@@ -54,9 +55,9 @@ export function ClientLogos() {
   const trackWidth = duplicated.length * LOGO_WIDTH
 
   return (
-    <div className="relative w-full overflow-hidden py-8 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+    <div className={`${styles.strip} relative w-full overflow-hidden py-8 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]`}>
       <div
-        className="flex animate-crawling-line"
+        className={`${styles.track} flex animate-crawling-line`}
         style={{
           width: `${trackWidth}px`,
           ["--crawl-duration" as string]: `${staticLogos.length * 1.2}s`,
@@ -68,11 +69,15 @@ export function ClientLogos() {
             className="flex items-center justify-center px-3"
             style={{ flex: `0 0 ${LOGO_WIDTH}px` }}
           >
-            <div className="flex h-20 w-36 items-center justify-center rounded-sm border border-white/10 bg-white px-5 py-4 shadow-[0_18px_45px_rgba(0,0,0,0.24)] transition-all duration-obys hover:-translate-y-0.5 hover:border-obys-gold/50 hover:shadow-[0_20px_55px_rgba(245,184,0,0.16)]">
-              <div className="relative h-12 w-full">
+            <div
+              className={`${styles.logo} flex h-24 w-36 items-center justify-center rounded-sm px-2 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-obys-gold`}
+              tabIndex={index < staticLogos.length ? 0 : -1}
+              aria-hidden={index >= staticLogos.length ? true : undefined}
+            >
+              <div className="relative h-20 w-full">
                 <Image
                   alt={logo.name}
-                  className="object-contain opacity-90 transition-opacity duration-obys hover:opacity-100"
+                  className="object-contain"
                   src={logo.src}
                   fill
                   sizes="144px"

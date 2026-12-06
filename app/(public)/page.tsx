@@ -1,345 +1,116 @@
+import Image from "next/image"
 import Link from "next/link"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { featuredBlogPost } from "@/lib/data/published-blog-posts"
 import { pageMetadata } from "@/lib/seo"
-
-export const metadata = pageMetadata('/')
-import Image from "next/image"
-import { ArrowRight, CheckCircle } from "lucide-react"
-
 import { Button } from "@/components/ui/button"
-import { ServiceCard } from "@/components/service-card"
 import { PortfolioPreview } from "@/app/(public)/components/portfolio-preview"
 import { ClientLogos } from "@/components/client-logos"
 import { HeroSection } from "@/components/hero-section"
-import { AnimatedSection } from "@/components/animated-section"
-import { TextSplitter } from "@/components/text-splitter"
-import { CrawlingLine } from "@/components/crawling-line"
-import { PageTransition } from "@/components/page-transition"
+
+export const metadata = pageMetadata('/')
 
 const services = [
-  {
-    title: "Design Gráfico",
-    description: "Identidades visuais, logotipos, brochuras e materiais que fortalecem marcas.",
-    icon: "Palette",
-    link: "/servicos/design-grafico",
-  },
-  {
-    title: "Desenvolvimento Web",
-    description: "Websites modernos, responsivos e optimizados para resultados reais.",
-    icon: "Code",
-    link: "/servicos/desenvolvimento-web",
-  },
-  {
-    title: "Social Media",
-    description: "Estratégias personalizadas para aumentar engajamento e alcance.",
-    icon: "Share2",
-    link: "/servicos/social-media",
-  },
-  {
-    title: "Produção de Vídeo",
-    description: "Vídeos promocionais e conteúdo audiovisual de alta qualidade.",
-    icon: "Video",
-    link: "/servicos/producao-video",
-  },
-  {
-    title: "Fotografia",
-    description: "Fotografia profissional para produtos, eventos e branding.",
-    icon: "Camera",
-    link: "/servicos/fotografia",
-  },
-  {
-    title: "Marketing Digital",
-    description: "Campanhas digitais orientadas por dados e resultados mensuráveis.",
-    icon: "TrendingUp",
-    link: "/servicos/marketing-digital",
-  },
+  { title: "Design gráfico", description: "Identidade visual, logótipos e materiais que dão consistência à tua marca.", href: "/servicos/design-grafico" },
+  { title: "Websites e software", description: "Sites e ferramentas digitais adaptados à forma como a tua empresa trabalha.", href: "/servicos/desenvolvimento-web" },
+  { title: "Redes sociais", description: "Estratégia, conteúdos e acompanhamento da presença da tua marca.", href: "/servicos/social-media" },
+  { title: "Produção de vídeo", description: "Filmes institucionais, campanhas e conteúdos para os teus canais digitais.", href: "/servicos/producao-video" },
+  { title: "Fotografia", description: "Imagens da tua equipa, dos teus produtos e dos momentos da tua marca.", href: "/servicos/fotografia" },
+  { title: "Marketing digital", description: "Campanhas para chegar ao teu público e acompanhar os resultados.", href: "/servicos/marketing-digital" },
 ]
 
-const values = [
-  "Compromisso com a Qualidade",
-  "Inovação Focada",
-  "Profissionalismo",
-  "Integridade",
-  "Respeito pelo Cliente",
-]
-
-const Home = () => {
+export default function Home() {
   return (
-    <PageTransition>
-      <div className="flex flex-col">
-        <HeroSection />
+    <div className="flex flex-col">
+      <HeroSection />
 
-        {/* Services */}
-        <section
-          className="section-padding bg-obys-near-black"
-          aria-labelledby="services-heading"
-        >
-          <div className="obys-container">
-            <AnimatedSection animation="fade-up">
-              <div className="mb-16 md:mb-24">
-                <span className="text-label text-obys-gold mb-4 block">
-                  Serviços
-                </span>
-                <TextSplitter
-                  text="O que fazemos"
-                  as="h2"
-                  className="heading-section text-white"
-                  splitBy="word"
-                />
-              </div>
-            </AnimatedSection>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
-              {services.map((service, i) => (
-                <ServiceCard
-                  key={service.title}
-                  {...service}
-                  index={i}
-                />
-              ))}
+      <section id="projectos" className="scroll-mt-24 bg-obys-near-black py-16 md:py-24" aria-labelledby="portfolio-heading">
+        <div className="obys-container--wide mx-auto px-6 lg:px-10">
+          <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 id="portfolio-heading" className="font-display text-4xl leading-tight text-white md:text-5xl">O nosso trabalho, na prática.</h2>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75">Três projectos para conheceres o que fazemos e como damos forma a cada marca.</p>
             </div>
-
-            <AnimatedSection animation="fade-up" delay={400}>
-              <div className="flex justify-center mt-16">
-                <Button asChild variant="outline-primary" size="lg">
-                  <Link href="/servicos" className="flex items-center gap-2">
-                    Ver todos os serviços
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </Button>
-              </div>
-            </AnimatedSection>
+            <Link href="/portfolio" className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm text-obys-gold hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold">
+              Ver todos os projectos <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </div>
-        </section>
-
-        {/* About Preview */}
-        <section
-          className="section-padding bg-obys-dark"
-          aria-labelledby="about-heading"
-        >
-          <div className="obys-container--wide mx-auto px-6 lg:px-10">
-            <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 items-center">
-              <AnimatedSection animation="fade-right">
-                <div>
-                  <span className="text-label text-obys-gold mb-4 block">
-                    Quem Somos
-                  </span>
-                  <h2
-                    id="about-heading"
-                    className="heading-section text-white mb-8"
-                  >
-                    Guardião das Novas Tecnologias
-                  </h2>
-                  <p className="body-large text-obys-text-secondary mb-10">
-                    Somos um grupo de consultores nacionais e internacionais
-                    especializados em Marketing, Design Gráfico, Web Design e
-                    Desenvolvimento de Software. Com forte presença na
-                    Guiné-Bissau, transformamos ideias em realidade.
-                  </p>
-                  <div className="space-y-4 mb-10">
-                    {values.map((value) => (
-                      <div key={value} className="flex items-center gap-3">
-                        <CheckCircle className="w-4 h-4 text-obys-gold flex-shrink-0" />
-                        <span className="font-body text-obys-text-light text-sm">
-                          {value}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <Button asChild variant="obys-primary" size="lg">
-                    <Link href="/quem-somos">Saiba mais sobre nós</Link>
-                  </Button>
-                </div>
-              </AnimatedSection>
-
-              <AnimatedSection animation="fade-left" delay={200}>
-                <div className="relative aspect-[4/5] overflow-hidden bg-obys-near-black">
-                  <Image
-                    alt="Equipa ABIPTOM"
-                    className="object-cover"
-                    src="/images/foto_1.png"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-obys-dark/40 to-transparent" />
-                </div>
-              </AnimatedSection>
-            </div>
-          </div>
-        </section>
-
-        {/* Crawling Line Divider */}
-        <div className="border-y border-obys-border-dark bg-obys-near-black">
-          <CrawlingLine
-            items={[
-              "Inovação",
-              "Qualidade",
-              "Compromisso",
-              "Criatividade",
-              "Profissionalismo",
-              "Excelência",
-            ]}
-            speed={40}
-            className="py-6"
-          />
+          <PortfolioPreview />
         </div>
+      </section>
 
-        {/* Portfolio */}
-        <section
-          className="section-padding bg-obys-near-black"
-          aria-labelledby="portfolio-heading"
-        >
-          <div className="obys-container--wide mx-auto px-6 lg:px-10">
-            <AnimatedSection animation="fade-up">
-              <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-16 md:mb-24 gap-6">
+      <section className="border-y border-obys-border-dark bg-obys-dark py-16 md:py-20" aria-labelledby="services-heading">
+        <div className="obys-container--wide mx-auto px-6 lg:px-10">
+          <div className="mb-10 max-w-2xl">
+            <h2 id="services-heading" className="font-display text-4xl leading-tight text-white md:text-5xl">Da ideia à presença digital.</h2>
+            <p className="mt-4 text-base leading-relaxed text-white/75">Escolhe o ponto de partida. A nossa equipa reúne as competências para desenvolver o teu projecto.</p>
+          </div>
+          <div className="grid gap-x-14 md:grid-cols-2">
+            {services.map(service => (
+              <Link key={service.href} href={service.href} className="group flex items-start justify-between gap-5 border-t border-white/15 py-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold">
                 <div>
-                  <span className="text-label text-obys-gold mb-4 block">
-                    Portfólio
-                  </span>
-                  <h2
-                    id="portfolio-heading"
-                    className="heading-section text-white"
-                  >
-                    Projectos
-                  </h2>
+                  <h3 className="font-display text-2xl text-white group-hover:text-obys-gold transition-colors">{service.title}</h3>
+                  <p className="mt-2 max-w-md text-base leading-relaxed text-white/75">{service.description}</p>
                 </div>
-                <p className="body-base text-obys-text-secondary max-w-md">
-                  Projectos que demonstram a nossa capacidade de transformar visões em resultados tangíveis.
-                </p>
-              </div>
-            </AnimatedSection>
-
-            <PortfolioPreview />
-
-            <AnimatedSection animation="fade-up" delay={200}>
-              <div className="flex justify-center mt-16">
-                <Button asChild variant="outline-primary" size="lg">
-                  <Link href="/portfolio" className="flex items-center gap-2">
-                    Ver portfólio completo
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </Button>
-              </div>
-            </AnimatedSection>
-          </div>
-        </section>
-
-        {/* Clients */}
-        <section
-          className="section-padding-sm bg-obys-near-black border-y border-obys-border-dark"
-          aria-labelledby="clients-heading"
-        >
-          <div className="obys-container--wide mx-auto px-6 lg:px-10">
-            <AnimatedSection animation="fade-in">
-              <div className="text-center mb-10">
-                <span className="text-label text-obys-text-muted">
-                  Empresas que confiam em nós
-                </span>
-              </div>
-            </AnimatedSection>
-            <ClientLogos />
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section
-          className="section-padding bg-obys-near-black"
-          aria-labelledby="cta-heading"
-        >
-          <div className="obys-container text-center">
-            <AnimatedSection animation="scale-up">
-              <span className="text-label text-obys-gold mb-6 block">
-                Pronto?
-              </span>
-              <h2
-                id="cta-heading"
-                className="heading-hero text-white mb-8"
-              >
-                Vamos criar algo extraordinário
-              </h2>
-              <p className="body-large text-obys-text-secondary max-w-2xl mx-auto mb-12">
-                Entre em contacto e descubra como podemos transformar a presença digital da sua marca.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button asChild variant="obys-primary" size="xl">
-                  <Link href="/contacto">Fale Conosco</Link>
-                </Button>
-                <Button asChild variant="outline-primary" size="xl">
-                  <a
-                    href="https://wa.me/245966865331"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    WhatsApp
-                  </a>
-                </Button>
-              </div>
-            </AnimatedSection>
-          </div>
-        </section>
-
-        {/* Blog Preview */}
-        <section
-          className="section-padding bg-obys-dark"
-          aria-labelledby="blog-heading"
-        >
-          <div className="obys-container">
-            <AnimatedSection animation="fade-up">
-              <div className="mb-16 md:mb-24">
-                <span className="text-label text-obys-gold mb-4 block">
-                  Blog
-                </span>
-                <h2
-                  id="blog-heading"
-                  className="heading-section text-white"
-                >
-                  Insights
-                </h2>
-              </div>
-            </AnimatedSection>
-
-            <AnimatedSection animation="fade-up" delay={100}>
-              <Link href={`/blog/${featuredBlogPost.slug}`} className="group block">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                  <div className="relative aspect-video overflow-hidden bg-obys-near-black">
-                    <Image
-                      alt={featuredBlogPost.title}
-                      className="object-cover transition-transform duration-700 ease-obys-default group-hover:scale-105"
-                      src={featuredBlogPost.coverImage}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                    />
-                  </div>
-                  <div className="py-4">
-                    <span className="text-label text-obys-text-muted mb-4 block">
-                      {new Date(featuredBlogPost.date).toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
-                    </span>
-                    <h3 className="heading-subsection text-white mb-4 group-hover:text-obys-gold transition-colors duration-obys">
-                      {featuredBlogPost.title}
-                    </h3>
-                    <p className="body-base text-obys-text-secondary">
-                      {featuredBlogPost.excerpt}
-                    </p>
-                  </div>
-                </div>
+                <ArrowUpRight size={20} className="mt-1 shrink-0 text-obys-gold" aria-hidden="true" />
               </Link>
-            </AnimatedSection>
-
-            <AnimatedSection animation="fade-up" delay={200}>
-              <div className="flex justify-center mt-16">
-                <Button asChild variant="outline-primary" size="lg">
-                  <Link href="/blog" className="flex items-center gap-2">
-                    Ver todos os artigos
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </Button>
-              </div>
-            </AnimatedSection>
+            ))}
           </div>
-        </section>
-      </div>
-    </PageTransition>
+          <Link href="/servicos" className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm text-obys-gold hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold">
+            Explorar todos os serviços <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      <section className="bg-obys-near-black py-16 md:py-20" aria-labelledby="about-heading">
+        <div className="obys-container--wide mx-auto grid items-center gap-10 px-6 lg:grid-cols-2 lg:gap-16 lg:px-10">
+          <div>
+            <h2 id="about-heading" className="max-w-lg font-display text-4xl leading-tight text-white md:text-5xl">Uma equipa em Bissau.<br /><span className="font-display text-obys-gold">Próxima do teu negócio.</span></h2>
+            <p className="mt-6 max-w-prose text-lg leading-relaxed text-white/80">Somos a ABIPTOM, uma equipa de consultores nacionais e internacionais nas áreas do design, da comunicação e da tecnologia. Trabalhamos contigo para desenvolver a tua marca e as ferramentas de que precisas.</p>
+            <Link href="/quem-somos" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm text-obys-gold hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold">
+              Conhece a ABIPTOM <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+          <Image src="/images/team/equipa-abiptom-tres-colaboradoras.webp" alt="Três colaboradoras da ABIPTOM a trabalhar em equipa" width={1672} height={941} sizes="(max-width: 1023px) 100vw, 50vw" className="h-auto w-full" />
+        </div>
+      </section>
+
+      <section className="border-y border-obys-border-dark bg-obys-near-black py-10 md:py-14" aria-labelledby="clients-heading">
+        <div className="obys-container--wide mx-auto px-6 lg:px-10">
+          <h2 id="clients-heading" className="text-center font-body text-base text-white/75">Marcas e instituições com quem trabalhamos</h2>
+          <ClientLogos />
+        </div>
+      </section>
+
+      <section className="bg-obys-dark py-16 md:py-20" aria-labelledby="blog-heading">
+        <div className="obys-container--wide mx-auto px-6 lg:px-10">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+            <h2 id="blog-heading" className="font-display text-4xl text-white md:text-5xl">Por dentro dos projectos.</h2>
+            <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 text-sm text-obys-gold hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold">Ver todos os artigos <ArrowRight size={17} aria-hidden="true" /></Link>
+          </div>
+          <Link href={`/blog/${featuredBlogPost.slug}`} className="group grid items-center gap-7 md:grid-cols-2 md:gap-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-obys-gold">
+            <div className="relative aspect-video overflow-hidden bg-obys-near-black">
+              <Image src={featuredBlogPost.coverImage} alt={featuredBlogPost.title} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" />
+            </div>
+            <div>
+              <p className="mb-3 text-sm text-white/65">{new Date(featuredBlogPost.date).toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</p>
+              <h3 className="font-display text-2xl leading-tight text-white transition-colors group-hover:text-obys-gold md:text-3xl">{featuredBlogPost.title}</h3>
+              <p className="mt-4 text-base leading-relaxed text-white/75">{featuredBlogPost.excerpt}</p>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      <section className="bg-obys-near-black py-16 md:py-24" aria-labelledby="cta-heading">
+        <div className="obys-container mx-auto px-6 text-center">
+          <h2 id="cta-heading" className="font-display text-4xl leading-tight text-white md:text-5xl">O próximo projecto pode ser o teu.</h2>
+          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/75">Conta-nos o que precisas. Vamos encontrar contigo o melhor ponto de partida.</p>
+          <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+            <Button asChild variant="obys-primary" size="lg"><Link href="/contacto">Falar sobre o meu projecto</Link></Button>
+            <Button asChild variant="outline-primary" size="lg"><a href="https://wa.me/245966865331" target="_blank" rel="noopener noreferrer">WhatsApp</a></Button>
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }
-
-export default Home

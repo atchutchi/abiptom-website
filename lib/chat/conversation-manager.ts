@@ -1,4 +1,4 @@
-import type { ChatMessage, ConversationState, LeadInfo, QuickAction } from "./chatbot-types"
+import type { ChatMessage, ConversationState, QuickAction } from "./chatbot-types"
 import { INITIAL_MESSAGE, QUICK_ACTIONS_INITIAL } from "./chatbot-config"
 
 const STORAGE_KEY = "abiptom-chat-history"
@@ -28,7 +28,7 @@ export const getMessagesForApi = (messages: ChatMessage[]) => {
 
   return relevant.map((m) => ({
     role: m.role as "user" | "assistant",
-    content: m.content,
+    content: m.content.slice(0, 1000),
   }))
 }
 
@@ -50,10 +50,20 @@ export const loadFromStorage = (): ConversationState | null => {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (!stored) return null
 
-    const parsed = JSON.parse(stored) as ConversationState
-    if (!parsed.messages?.length) return null
-
-    return parsed
+    const parsed: unknown = JSON.parse(stored)
+    if (!parsed || typeof parsed !== 'object' || !('messages' in parsed) || !Array.isArray(parsed.messages) || !parsed.messages.length) return null
+    const valid = parsed.messages.every(message =>
+      message && typeof message === 'object' &&
+      typeof message.id === 'string' && typeof message.content === 'string' &&
+      ['user', 'assistant'].includes(message.role) &&
+      typeof message.timestamp === 'number' && Number.isFinite(message.timestamp) &&
+      (message.quickActions === undefined || (Array.isArray(message.quickActions) && message.quickActions.every((action: unknown) =>
+        action && typeof action === 'object' && 'label' in action && typeof action.label === 'string' && 'value' in action && typeof action.value === 'string'
+      )))
+    )
+    if (!valid) return null
+    const stages = ['greeting', 'exploring', 'interested', 'collecting_info', 'closing']
+    return { messages: parsed.messages.slice(-30), leadInfo: {}, stage: 'stage' in parsed && typeof parsed.stage === 'string' && stages.includes(parsed.stage) ? parsed.stage as ConversationState['stage'] : 'greeting' }
   } catch {
     return null
   }

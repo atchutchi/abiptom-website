@@ -1,0 +1,21 @@
+Paleta ABIPTOM no site e na área restrita
+
+Estado: substituída pelo pedido posterior de 6 de Dezembro de 2026. O utilizador rejeitou esta distribuição e pediu reposição das cores anteriores. Não aplicar a regra 60/30/10. Ver docs/superpowers/plans/2026-12-06-homepage-refinamento.txt.
+
+Pedido do utilizador: 60% preto, 30% amarelo e 10% branco. Confirmou aplicação ao site público e à área administrativa.
+
+Interpretar as percentagens como distribuição visual aproximada das superfícies de marca. Fotografias, mapas e cores semânticas de erro ou estado não são quotas de píxeis. Conservar as cores de alerta necessárias para distinguir situações operacionais.
+
+Preto #0A0A0A como base e superfície de leitura. Amarelo ABIPTOM #F5B800 como cor secundária com presença em blocos, navegação e chamadas para acção. Branco #FFFFFF para texto, detalhes e faixa inferior do rodapé. Usar texto preto sobre superfícies amarelas e brancas, com estados de foco legíveis.
+
+Site público: tema limitado à classe abiptom-public. Títulos, faixa de serviços da abertura, apresentação da empresa, métricas, chamadas para contacto, painel de contactos do menu e rodapé reforçam o amarelo. O rodapé termina numa faixa branca. Adaptar as três páginas de serviços com estilos anteriores, preservando os seus conteúdos. Não alterar formulários, mapas, ligações ou mecanismos de envio.
+
+Core: tema limitado à classe core-brand-theme. Navegação lateral e cabeçalho amarelos com texto preto, item activo preto com texto branco. Painéis mantêm vidro fosco escuro. Aplicar coerência ao login e superfícies da equipa. Campos escuros, texto branco e botões principais amarelos com texto preto. Gráficos usam amarelo, branco e dourado suave, conservando sinalização de negativos, rótulos e padrões das séries.
+
+Pedido adicional concluído: José passa a José Bondi, Técnico Informático e Audiovisual, na abertura e em Quem Somos. Biografia e fotografia preservadas.
+
+Entrega apenas em versão de teste. Não publicar nem modificar base de dados, registos, cálculos, permissões ou tarefas agendadas. Actualização de segurança do Next.js já assinalada na fase anterior permanece pendente antes de publicação.
+
+Validação em 6 de Dezembro de 2026: compilação Next.js com webpack e TypeScript concluída, 135 testes Core e 4 testes da galeria aprovados. ESLint dos ficheiros alterados sem erros, com avisos anteriores preservados. Revisão de código sem problemas P1 ou P2 pendentes. Verificação visual em computador e a 390 px, incluindo abertura, navegação, relatórios, componentes, login, contactos, página de serviços e rodapé. Campos escuros com texto branco e botão principal amarelo com texto preto confirmados no browser. Sem deslocação horizontal da página nos cenários verificados. A demonstração administrativa usa apenas dados fictícios e o login está desactivado nesta versão de teste.
+
+Depois de iniciar a versão compilada em 127.0.0.1:3106, as 24 verificações HTTP de isolamento e protecção da pré-visualização passaram.

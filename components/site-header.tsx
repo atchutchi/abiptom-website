@@ -61,7 +61,7 @@ export function SiteHeader() {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-obys-gold text-black px-4 py-2 z-[100] font-medium"
       >
-        Pular para o conteúdo principal
+        Saltar para o conteúdo principal
       </a>
 
       <header
@@ -85,10 +85,15 @@ export function SiteHeader() {
           </Link>
 
           <div className="relative z-[60] flex items-center gap-4 sm:gap-6">
-            <a href="/login" className="inline-flex min-h-11 items-center rounded border border-obys-gold/60 px-4 font-body text-sm text-white transition-colors hover:border-obys-gold hover:text-obys-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold">Login</a>
+            <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-7">
+              {[{ href: '/servicos', label: 'Serviços' }, { href: '/portfolio', label: 'Projectos' }, { href: '/contacto', label: 'Contacto' }].map(link => (
+                <Link key={link.href} href={link.href} onClick={() => setIsMenuOpen(false)} className="inline-flex min-h-11 items-center text-sm text-white hover:text-obys-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold">{link.label}</Link>
+              ))}
+            </nav>
+            <a href="/login" className="inline-flex min-h-11 items-center px-2 font-body text-sm text-white/70 transition-colors hover:text-obys-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold">Login</a>
           <button
             onClick={toggleMenu}
-            className="relative z-[60] flex flex-col items-center justify-center w-10 h-10 gap-[5px] group"
+            className="relative z-[60] flex flex-col items-center justify-center w-11 h-11 gap-[5px] group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold"
             aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={isMenuOpen}
             aria-controls="site-menu"

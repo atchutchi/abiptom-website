@@ -1,0 +1,19 @@
+.logo img {
+  filter: grayscale(1) invert(1) brightness(1.5);
+  mix-blend-mode: screen;
+  opacity: .75;
+  transition: filter 220ms ease, opacity 220ms ease;
+}
+.logo:hover img,
+.logo:focus-visible img {
+  filter: drop-shadow(0 0 .7px rgb(255 255 255 / 65%));
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+.strip:hover .track,
+.strip:focus-within .track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+  .strip { overflow-x: auto; mask-image: none; }
+  .logo img { transition: none; }
+}

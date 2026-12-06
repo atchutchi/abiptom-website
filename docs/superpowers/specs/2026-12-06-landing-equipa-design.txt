@@ -1,0 +1,17 @@
+Abertura ABIPTOM com a equipa
+
+Pedido confirmado pelo utilizador em 6 de Dezembro de 2026: avançar com a referência fornecida e mostrar uma versão de teste antes de publicar.
+
+Substituir apenas a abertura pública actual. Por indicação posterior do utilizador, fundo escuro #0A0A0A como o resto do site, texto claro centrado em Barlow Condensed e Barlow, CTA dourado para contacto e retratos reais em arco com perspectiva. Conservar a mensagem e os destinos comerciais existentes. Manter o cabeçalho escuro existente.
+
+Atchutchi começa no centro. Emerson à esquerda e Clayton à direita, depois Arianna à esquerda e Sweline (Swelly) à direita. Distribuir as restantes mulheres alternadamente entre os lados e depois os homens. Incluir todos os 16 perfis, incluindo Ianna e Nancy. Esta distribuição dos restantes membros é uma decisão de implementação, comunicada ao utilizador.
+
+Movimento lateral contínuo enquanto o rato estiver numa das zonas laterais da galeria. Zona central neutra, paragem ao sair. Setas, teclado e arrasto por toque permitem consultar todas as pessoas. Um botão repõe o Atchutchi ao centro. Respeitar movimento reduzido, sem deslocação automática nem interpolação.
+
+Abordagem: transformações CSS 3D e Framer Motion já instalado. Evita uma dependência WebGL sem benefício para esta faixa de retratos. Uma lista estática horizontal não reproduz a perspectiva pedida. Uniformizar os fundos das 16 fotografias em carvão #222222. O utilizador escolheu expressamente edição generativa dos fundos depois de ser informado de que pode alterar pormenores. Conservar os originais e guardar derivados editados em separado. Rever individualmente os resultados.
+
+Fotografias e conteúdos adicionais: usar o retrato novo do Emerson fornecido no folheto, com recorte só da pessoa. Usar a fotografia vermelha da Adjania existente na pasta original do site. Aplicar ambas também em Quem Somos e alterar o título da Adjania para Jornalista e Especialista em Comunicação. Usar os mesmos derivados de fundo uniforme nas duas apresentações da equipa.
+
+Limites: não publicar, não tocar no admin, autenticação, base de dados, cálculos, registos, cron jobs ou variáveis de produção. Manter a adição de Ianna e Nancy em Quem Somos já preparada neste ramo.
+
+Aceitação: Atchutchi centrado no arranque, ordem inicial correcta, todos os retratos acessíveis, nomes legíveis, movimento nos dois sentidos, paragem fora da galeria, controlos por teclado e toque, apresentação utilizável a 390 e 1440 px, ausência de deslocação horizontal da página e menu com contraste. Validar tipos, lint, testes do movimento e build de revisão antes da entrega.

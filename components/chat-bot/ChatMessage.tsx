@@ -8,7 +8,7 @@ type ChatMessageProps = {
 
 const formatContent = (content: string, isUser: boolean) => {
   const textColor = isUser ? "text-black" : "text-[#e6e6e6]"
-  const parts = content.split(/(\*\*[^*]+\*\*|\[([^\]]+)\]\(([^)]+)\))/g)
+  const parts = content.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g)
 
   return parts.map((part, i) => {
     if (!part) return null
@@ -23,7 +23,7 @@ const formatContent = (content: string, isUser: boolean) => {
     }
 
     const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
-    if (linkMatch) {
+    if (linkMatch && /^(https?:\/\/|mailto:|tel:|\/(?!\/))/.test(linkMatch[2])) {
       return (
         <a
           key={i}
