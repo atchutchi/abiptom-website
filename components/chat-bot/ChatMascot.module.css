@@ -1,0 +1,37 @@
+.mascot {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  width: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 35%));
+}
+
+.mascot img { display: block; width: 100%; height: auto; }
+.animated { animation: float 4s ease-in-out infinite; }
+.eyelid {
+  position: absolute;
+  top: 25.2%;
+  width: 6.4%;
+  height: 10.8%;
+  border-radius: 48%;
+  background: #101010;
+  box-shadow: 0 0 2px 1px #151310;
+  transform: scaleY(0);
+  transform-origin: center;
+}
+.leftEye { left: 35.9%; }
+.rightEye { left: 56.3%; }
+.animated .eyelid { animation: blink 5.6s linear infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+@keyframes blink {
+  0%, 40%, 44%, 100% { transform: scaleY(0); }
+  41.5%, 42.5% { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animated, .animated .eyelid { animation: none; }
+}

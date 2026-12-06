@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { ChatBot } from "@/components/chat-bot/ChatBot"
+import { isCoreReviewMode } from "@/core/lib/environment"
 import { SmoothScroll } from "@/components/smooth-scroll"
 import { CustomCursor } from "@/components/custom-cursor"
 import { PageNoize } from "@/components/page-noize"
@@ -105,7 +106,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
               {children}
             </main>
             <SiteFooter />
-            <ChatBot />
+            <ChatBot preview={isCoreReviewMode()} />
             <BackToTop />
           </div>
         </SmoothScroll>

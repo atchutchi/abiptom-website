@@ -1,18 +1,18 @@
 "use client"
 
-import { MessageCircle } from "lucide-react"
+import { ChatMascot } from './ChatMascot'
 
 export function ChatBotButton({ onClick }: { onClick: () => void }) {
   return (
-    <div className="fixed bottom-4 left-4 z-50">
+    <div className="fixed bottom-3 left-2 z-50 sm:bottom-4 sm:left-4">
       <button
         type="button"
         onClick={onClick}
-        className="flex h-12 w-12 items-center justify-center rounded-full border border-[#F5B800]/40 bg-[#151515] text-[#F5B800] shadow-lg shadow-black/30 transition-colors hover:bg-[#222222] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5B800]"
+        className="flex h-[72px] w-[72px] items-center justify-center rounded-2xl transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5B800] motion-reduce:transform-none sm:h-20 sm:w-20"
         aria-label="Abrir chat"
         title="Falar com a ABIPTOM"
       >
-        <MessageCircle className="h-6 w-6" aria-hidden="true" />
+        <ChatMascot animated />
       </button>
     </div>
   )

@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback } from "react"
 import { X, Send, MessageSquare, RotateCcw } from "lucide-react"
-import Image from "next/image"
+import { ChatMascot } from './ChatMascot'
 import type { ChatMessage, LeadInfo, QuickAction } from "@/lib/chat/chatbot-types"
 import {
   createInitialState,
@@ -20,18 +20,24 @@ import { QuickActions } from "./QuickActions"
 import { LeadForm } from "./LeadForm"
 import { submitChatLead } from "@/lib/chat/submit-lead"
 import { trackLead } from "@/lib/tracking"
+import { requestChatReply } from "@/lib/chat/request-reply"
 
 type ChatBotWindowProps = {
   isOpen: boolean
   onClose: () => void
+  preview?: boolean
 }
 
-export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
+export function ChatBotWindow({ isOpen, onClose, preview = false }: ChatBotWindowProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [inputValue, setInputValue] = useState("")
   const [isTyping, setIsTyping] = useState(false)
   const [showLeadForm, setShowLeadForm] = useState(false)
   const [stage, setStage] = useState<string>("greeting")
+  const [failedMessage, setFailedMessage] = useState<string | null>(null)
+  const pendingRequest = useRef<AbortController | null>(null)
+
+  useEffect(() => () => pendingRequest.current?.abort(), [])
 
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -68,9 +74,14 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
   }, [messages, isTyping, showLeadForm, scrollToBottom])
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 300)
+    if (!isOpen) {
+      pendingRequest.current?.abort()
+      pendingRequest.current = null
+      setIsTyping(false)
+      return
     }
+    const timer = setTimeout(() => inputRef.current?.focus(), 300)
+    return () => clearTimeout(timer)
   }, [isOpen])
 
   const sendMessage = async (content: string) => {
@@ -87,22 +98,18 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
     setInputValue("")
     setIsTyping(true)
     setStage("exploring")
+    setFailedMessage(null)
+    const controller = new AbortController()
+    pendingRequest.current = controller
 
-    if (detectQuotationIntent(content)) {
+    if (!preview && detectQuotationIntent(content)) {
       setShowLeadForm(true)
     }
 
     try {
-      const allMessages = [...messages, userMsg]
-      const history = getMessagesForApi(allMessages)
-
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: content.trim(), history }),
-      })
-
-      const data = await res.json()
+      const history = getMessagesForApi(messages)
+      const data = await requestChatReply(content.trim(), history, { preview, signal: controller.signal })
+      if (controller.signal.aborted || pendingRequest.current !== controller) return
       const quickActions = buildQuickActionsFromResponse(data.content, stage)
 
       const botMsg: ChatMessage = {
@@ -115,10 +122,9 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
 
       setMessages((prev) => [...prev, botMsg])
 
-      if (detectQuotationIntent(data.content)) {
-        setShowLeadForm(true)
-      }
+      if (!data.ok) setFailedMessage(content.trim())
     } catch {
+      if (controller.signal.aborted) return
       const errorMsg: ChatMessage = {
         id: generateId(),
         role: "assistant",
@@ -128,7 +134,10 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
       }
       setMessages((prev) => [...prev, errorMsg])
     } finally {
-      setIsTyping(false)
+      if (pendingRequest.current === controller) {
+        pendingRequest.current = null
+        setIsTyping(false)
+      }
     }
   }
 
@@ -165,8 +174,12 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
   }
 
   const handleReset = () => {
+    pendingRequest.current?.abort()
+    pendingRequest.current = null
+    setIsTyping(false)
+    setFailedMessage(null)
     clearStorage()
-    initialized.current = false
+    initialized.current = true
     const initial = createInitialState()
     setMessages(initial.messages)
     setStage("greeting")
@@ -185,7 +198,7 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[60] sm:inset-auto sm:bottom-24 sm:right-4"
+      className="fixed inset-0 z-[80] sm:inset-auto sm:bottom-24 sm:left-4"
       role="dialog"
       aria-label="Chat com assistente ABIPTOM"
       onKeyDown={handleKeyDown}
@@ -196,25 +209,17 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
         aria-hidden="true"
       />
 
-      <div className="relative h-full sm:h-[600px] w-full sm:w-[400px] sm:ml-auto flex flex-col bg-[#080808] sm:rounded-2xl shadow-2xl shadow-black/50 overflow-hidden border border-[#3e3e3e]/50 sm:border">
+      <div className="relative h-full sm:h-[min(600px,calc(100dvh-8rem))] w-full sm:w-[400px] sm:ml-auto flex flex-col bg-[#080808] sm:rounded-2xl shadow-2xl shadow-black/50 overflow-hidden border border-[#3e3e3e]/50 sm:border">
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 bg-[#0b0b0b] border-b border-[#3e3e3e] flex-shrink-0">
           <div className="flex items-center gap-3">
-            <Image
-              src="/images/abiptom.png"
-              alt="ABIPTOM"
-              width={48}
-              height={32}
-              className="h-8 w-auto rounded-full"
-              style={{ width: "auto" }}
-            />
+            <ChatMascot className="!w-12 shrink-0" />
             <div>
               <p className="text-white text-sm font-semibold leading-tight">
                 Assistente ABIPTOM
               </p>
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                <span className="text-[10px] text-[#575757]">Online</span>
+                <span className="text-xs text-[#c4c1ba]">{preview ? 'Demonstração local' : 'Assistente virtual'}</span>
               </div>
             </div>
           </div>
@@ -222,7 +227,7 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="p-1.5 text-[#575757] hover:text-[#F5B800] rounded-full hover:bg-white/5 transition-colors"
+              className="flex h-11 w-11 items-center justify-center text-[#aaa69c] hover:text-[#F5B800] rounded-full hover:bg-white/5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F5B800]"
               aria-label="Nova conversa"
               title="Nova conversa"
             >
@@ -231,7 +236,7 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 text-[#575757] hover:text-white rounded-full hover:bg-white/5 transition-colors"
+              className="flex h-11 w-11 items-center justify-center text-[#aaa69c] hover:text-white rounded-full hover:bg-white/5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F5B800]"
               aria-label="Fechar chat"
             >
               <X className="w-4 h-4" />
@@ -240,7 +245,8 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto px-4 py-4 bg-[#080808]">
+        {preview && <p className="border-b border-[#F5B800]/25 bg-[#F5B800]/10 px-4 py-3 text-xs leading-relaxed text-[#f5d478]">Versão de teste. Respostas de demonstração, sem envio de mensagens ou pedidos à equipa.</p>}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 bg-[#080808]" data-lenis-prevent role="log" aria-label="Conversa com a ABIPTOM" aria-live="polite">
           {messages.map((msg) => (
             <ChatMessageBubble key={msg.id} message={msg} />
           ))}
@@ -266,12 +272,13 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
             </div>
           )}
 
-          {showLeadForm && (
+          {showLeadForm && !preview && (
             <LeadForm onSubmit={handleLeadSubmit} disabled={isTyping} />
           )}
 
           <div ref={messagesEndRef} />
         </div>
+        {failedMessage && !isTyping && <button type="button" onClick={() => sendMessage(failedMessage)} className="mx-4 mb-3 min-h-11 rounded-lg border border-[#F5B800]/40 px-4 text-sm text-[#F5B800] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F5B800]">Tentar novamente</button>}
 
         {/* Quick Actions */}
         {lastQuickActions.length > 0 && !showLeadForm && (
@@ -292,17 +299,18 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
           <input
             ref={inputRef}
             type="text"
+            maxLength={1000}
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             placeholder="Escreve a tua mensagem..."
             disabled={isTyping}
-            className="flex-1 text-sm text-white placeholder:text-[#575757] bg-transparent outline-none"
+            className="min-w-0 flex-1 text-base text-white placeholder:text-[#aaa69c] bg-transparent outline-none"
             aria-label="Mensagem"
           />
           <button
             type="submit"
             disabled={isTyping || !inputValue.trim()}
-            className="flex-shrink-0 w-9 h-9 flex items-center justify-center rounded-full bg-[#F5B800] text-black hover:bg-[#FFD040] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+            className="flex-shrink-0 w-11 h-11 flex items-center justify-center rounded-full bg-[#F5B800] text-black hover:bg-[#FFD040] transition-colors disabled:opacity-30 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             aria-label="Enviar mensagem"
           >
             <Send className="w-4 h-4" />
@@ -310,12 +318,12 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
         </form>
 
         {/* Footer links */}
-        <div className="flex items-center justify-center gap-4 px-4 py-2 bg-[#080808] border-t border-[#3e3e3e]/30 text-[10px] flex-shrink-0">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 bg-[#080808] border-t border-[#3e3e3e]/30 px-4 text-xs flex-shrink-0">
           <a
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 text-[#575757] hover:text-[#25D366] transition-colors"
+            className="flex min-h-11 items-center gap-1 text-[#aaa69c] hover:text-[#25D366] transition-colors"
           >
             <MessageSquare className="w-3 h-3" />
             WhatsApp
@@ -323,7 +331,7 @@ export function ChatBotWindow({ isOpen, onClose }: ChatBotWindowProps) {
           <span className="text-[#3e3e3e]">|</span>
           <a
             href={`mailto:${EMAIL_ADDRESS}`}
-            className="text-[#575757] hover:text-[#F5B800] transition-colors"
+            className="flex min-h-11 items-center text-[#aaa69c] hover:text-[#F5B800] transition-colors"
           >
             {EMAIL_ADDRESS}
           </a>

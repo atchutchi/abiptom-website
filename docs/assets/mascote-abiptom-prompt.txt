@@ -1,0 +1,8 @@
+Mascote ABIPTOM para o chat público. Criado com a ferramenta integrada image_gen em modo de geração e edição, sem API/CLI externa.
+
+Brief final: robô assistente simpático em 3D, preto e dourado ABIPTOM, com detalhes brancos, expressão acolhedora, mão levantada em saudação e logótipo oficial ABIPTOM legível no peito. Composição frontal, isolada em fundo transparente, sem texto adicional. A segunda edição abre os olhos em ovais LED brancos e mantém o resto da imagem, o logótipo e a transparência.
+
+Fonte oficial: public/brand/abiptom-logo.png.
+Imagem aprovada: exec-8cafac31-a6d9-4bac-91b6-1cadb9fdb440.png, guardada no arquivo gerado do Codex. Exportação para public/images/chat/abiptom-mascote.webp, 512 por 512, com alfa. O original foi conservado.
+
+Animação no site: flutuação suave e piscar de olhos por CSS, sem novo pedido de imagem. Desactivada quando o visitante prefere movimento reduzido.
