@@ -66,6 +66,20 @@ const team = [
     bio: "Profissional de Comunicação e Jornalismo, com experiência em apresentação, produção de conteúdos, mediação pública e gestão de redes sociais. Reforça a presença das marcas em vídeo, eventos e campanhas digitais.",
   },
   {
+    name: "Ianna Silva",
+    role: "Host de Social Media",
+    image: "/images/team/ianna-silva.webp",
+    imagePosition: "center top",
+    bio: "Com um sorriso contagiante, carisma e uma personalidade cativante, Ianna traz uma nova energia às nossas campanhas, representando as marcas em frente às câmaras e participando activamente na criação de vídeos promocionais, campanhas publicitárias e conteúdos para redes sociais.",
+  },
+  {
+    name: "Nancy Da Costa",
+    role: "Host de Social Media",
+    image: "/images/team/nancy-da-costa.webp",
+    imagePosition: "center top",
+    bio: "Com um sorriso contagiante, carisma e uma energia positiva, Nancy traz entusiasmo e dedicação para representar as marcas em frente às câmaras, participando na criação de vídeos, campanhas publicitárias e conteúdos para redes sociais.",
+  },
+  {
     name: "Amelissa Barreto Duarte",
     role: "Designer Gráfico",
     image: "/images/team/amelissa.svg",
@@ -101,7 +115,7 @@ const metrics = [
   { value: "10+", label: "Anos de experiência" },
   { value: "200+", label: "Projectos entregues" },
   { value: "50+", label: "Clientes satisfeitos" },
-  { value: "14", label: "Especialistas na equipa" },
+  { value: String(team.length), label: "Especialistas na equipa" },
 ]
 
 const AboutPage = () => {
@@ -268,6 +282,7 @@ const AboutPage = () => {
                         alt={member.name}
                         className="object-cover"
                         src={member.image}
+                        style={{ objectPosition: "imagePosition" in member ? member.imagePosition : undefined }}
                         fill
                         sizes="96px"
                       />
