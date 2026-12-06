@@ -162,12 +162,13 @@ const AboutPage = () => {
                 </div>
               </AnimatedSection>
               <AnimatedSection animation="fade-left" delay={200}>
-                <div className="relative aspect-[4/5] overflow-hidden">
+                <div className="overflow-hidden">
                   <Image
-                    alt="Equipa ABIPTOM"
-                    className="object-cover"
-                    src="/images/foto_1.png"
-                    fill
+                    alt="Três colaboradoras da ABIPTOM a trabalhar em equipa"
+                    className="h-auto w-full"
+                    src="/images/team/equipa-abiptom-tres-colaboradoras.webp"
+                    width={1672}
+                    height={941}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     priority
                   />

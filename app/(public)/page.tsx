@@ -63,14 +63,15 @@ export default function Home() {
       </section>
 
       <section className="bg-obys-near-black py-16 md:py-20" aria-labelledby="about-heading">
-        <div className="obys-container--wide mx-auto grid gap-8 px-6 lg:grid-cols-2 lg:gap-20 lg:px-10">
-          <h2 id="about-heading" className="max-w-lg font-display text-4xl leading-tight text-white md:text-5xl">Uma equipa em Bissau.<br /><span className="font-display text-obys-gold">Próxima do teu negócio.</span></h2>
+        <div className="obys-container--wide mx-auto grid items-center gap-10 px-6 lg:grid-cols-2 lg:gap-16 lg:px-10">
           <div>
-            <p className="max-w-prose text-lg leading-relaxed text-white/80">Somos a ABIPTOM, uma equipa de consultores nacionais e internacionais nas áreas do design, da comunicação e da tecnologia. Trabalhamos contigo para desenvolver a tua marca e as ferramentas de que precisas.</p>
+            <h2 id="about-heading" className="max-w-lg font-display text-4xl leading-tight text-white md:text-5xl">Uma equipa em Bissau.<br /><span className="font-display text-obys-gold">Próxima do teu negócio.</span></h2>
+            <p className="mt-6 max-w-prose text-lg leading-relaxed text-white/80">Somos a ABIPTOM, uma equipa de consultores nacionais e internacionais nas áreas do design, da comunicação e da tecnologia. Trabalhamos contigo para desenvolver a tua marca e as ferramentas de que precisas.</p>
             <Link href="/quem-somos" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm text-obys-gold hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold">
               Conhece a ABIPTOM <ArrowRight size={17} aria-hidden="true" />
             </Link>
           </div>
+          <Image src="/images/team/equipa-abiptom-tres-colaboradoras.webp" alt="Três colaboradoras da ABIPTOM a trabalhar em equipa" width={1672} height={941} sizes="(max-width: 1023px) 100vw, 50vw" className="h-auto w-full" />
         </div>
       </section>
 

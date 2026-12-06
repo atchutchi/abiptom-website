@@ -1,0 +1,15 @@
+Publicação da página inicial ABIPTOM
+
+Autorização: o utilizador aprovou a versão ff1563d para produção, pediu primeiro a actualização de segurança do Next.js e a preservação da base de dados e de todos os registos. Acrescentou a substituição da fotografia de grupo na página inicial e em Quem Somos pela fotografia fornecida de três colaboradoras.
+
+Origem: branch codex/landing-equipa. Produção inicial master em 01b79c9f6a55e760c9c9a62f5507ed3a07807200. Projecto Vercel confirmado pela CLI: atchutchis-projects/abiptom-website, prj_BMl9eXiT8ysj1l4A0KXLJKOEAG4U. Usar a integração Git existente para publicar e conservar as variáveis do projecto.
+
+Segurança: next e eslint-config-next fixados em 16.4.6. Dependências indirectas corrigidas através de npm audit fix, sem force. Auditoria final: zero vulnerabilidades conhecidas. Não foram alterados versões principais das dependências directas, autenticação, permissões, migrações, crons ou configurações de acesso à base de dados.
+
+Fotografia: public/images/team/equipa-abiptom-tres-colaboradoras.webp, 1672 por 941 px, 178626 bytes. Conversão para WebP da imagem fornecida sem recorte. Usada nas duas páginas com largura e altura proporcionais. Galeria individual preservada com Atchutchi ao centro.
+
+Verificação local: 61 testes de segurança e 135 testes Core aprovados. TypeScript e ESLint dos componentes verificados sem erros. Compilação Next.js 16.4.6 com webpack concluída. As 24 verificações HTTP de isolamento da pré-visualização passaram. Fotografia confirmada carregada nas duas páginas e em ecrã de 390 px, sem deslocação horizontal. Revisão independente sem P1 ou P2. Os ficheiros Core, autenticação, vercel.json e scripts de build não apresentam diferenças em relação à produção inicial.
+
+Publicação: enviar branch, criar PR para master, validar a compilação remota e integrar o commit verificado. Aguardar Ready em produção e confirmar os domínios, a galeria, a fotografia nas duas páginas e as barreiras de acesso anónimo. Não executar operações de escrita na base de dados durante a validação.
+
+Registo local das verificações e da produção anterior em C:/Users/binta/Documents/Abiptom/Publicacao-Homepage-20261206. O deployment anterior fica disponível para reversão da aplicação, sem reversão ou alterações de dados.

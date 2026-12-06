@@ -24,4 +24,4 @@ Browser: 16 fotografias e Atchutchi ao centro no arranque. Setas, End, retorno a
 
 Correcções encontradas na verificação: activar anchors e autoRaf do Lenis para a ligação interna funcionar e libertar correctamente o ciclo de animação. O template público passa a mostrar conteúdo desde a renderização inicial, evitando ocultar a página caso a hidratação falhe.
 
-Entrega local em http://127.0.0.1:3106/. Capturas em C:/Users/binta/Documents/Abiptom/Validacao-Homepage-Refinada-20261206. Produção e dados preservados. A actualização de segurança do Next.js permanece pendente antes de publicar.
+Entrega local em http://127.0.0.1:3106/. Capturas em C:/Users/binta/Documents/Abiptom/Validacao-Homepage-Refinada-20261206. Produção e dados preservados nesta fase. Na fase seguinte, o utilizador aprovou a publicação e a actualização de segurança foi resolvida com Next.js 16.4.6. Ver 2026-12-06-publicacao-homepage.txt.
