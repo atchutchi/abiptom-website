@@ -33,6 +33,7 @@ const team = [
     name: "Sweline J. Mota Sambú",
     role: "Coordenadora Administrativa e Operações, Relações Institucionais e Jurista",
     image: "/images/team/portraits-dark/sweline.webp",
+    avatarFit: "contain" as const,
     bio: "Responsável pela coordenação administrativa e operacional da ABIPTOM, assegurando também as relações institucionais e o apoio jurídico. Licenciada em Direito, com pós-graduações em Direito Bancário e Direito Penal Ambiental.",
   },
   {
@@ -275,12 +276,12 @@ const AboutPage = () => {
               {team.map((member, i) => (
                 <AnimatedSection key={member.name} animation="fade-up" delay={i * 80}>
                   <div className="group border border-obys-border-dark p-6 lg:p-8 hover:border-obys-gold transition-colors duration-obys bg-obys-near-black hover:bg-obys-dark/50 h-full">
-                    <div className="relative w-24 h-24 rounded-full overflow-hidden mb-6 border border-obys-border-dark group-hover:border-obys-gold transition-colors duration-obys">
+                    <div className="relative w-24 h-24 rounded-full overflow-hidden mb-6 border border-obys-border-dark bg-[#222222] group-hover:border-obys-gold transition-colors duration-obys">
                       <Image
                         alt={member.name}
                         className="object-cover"
                         src={member.image}
-                        style={{ objectPosition: "center top" }}
+                        style={{ objectPosition: "center top", objectFit: "avatarFit" in member ? member.avatarFit : "cover" }}
                         fill
                         sizes="96px"
                       />
