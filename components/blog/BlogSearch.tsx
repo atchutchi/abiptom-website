@@ -1,30 +1,19 @@
-import { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
+'use client'
 
-interface BlogSearchProps {
-  onSearch: (query: string) => void;
-}
+import { useState } from 'react'
+import { Search, X } from 'lucide-react'
 
-export function BlogSearch({ onSearch }: BlogSearchProps) {
-  const [searchQuery, setSearchQuery] = useState("");
+type Props = { onSearch: (query: string) => void; initialQuery?: string; pending?: boolean }
 
-  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const query = e.target.value;
-    setSearchQuery(query);
-    onSearch(query);
-  };
-
+export function BlogSearch({ onSearch, initialQuery = '', pending = false }: Props) {
+  const [query, setQuery] = useState(initialQuery)
   return (
-    <div className="relative w-full">
-      <Search className="absolute left-5 top-1/2 transform -translate-y-1/2 h-6 w-6 text-gray-500" />
-      <Input
-        type="search"
-        placeholder="Pesquisar posts, categorias ou tags..."
-        value={searchQuery}
-        onChange={handleSearch}
-        className="w-full h-14 pl-14 pr-6 text-lg bg-white border-2 border-gray-200 rounded-full hover:border-yellow-400 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-400/50 focus:outline-none transition-all duration-200 placeholder:text-gray-400"
-      />
-    </div>
-  );
-} 
+    <form role="search" onSubmit={event => { event.preventDefault(); onSearch(query.trim()) }} className="flex min-h-14 w-full items-center gap-3 rounded-lg border border-white/25 bg-white/[0.04] pl-4 pr-2 focus-within:border-obys-gold focus-within:ring-1 focus-within:ring-obys-gold">
+      <Search size={19} className="shrink-0 text-white/65" aria-hidden="true" />
+      <label htmlFor="blog-search" className="sr-only">Pesquisar artigos</label>
+      <input id="blog-search" name="q" type="search" maxLength={160} value={query} onChange={event => setQuery(event.target.value)} placeholder="Pesquisar um projecto ou uma marca" className="min-w-0 flex-1 bg-transparent py-3 text-base text-white outline-none placeholder:text-white/65 [&::-webkit-search-cancel-button]:hidden" />
+      {query && <button type="button" onClick={() => { setQuery(''); onSearch('') }} aria-label="Limpar pesquisa" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-white/75 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-obys-gold"><X size={18} /></button>}
+      <button type="submit" disabled={pending} className="min-h-11 shrink-0 rounded-md bg-obys-gold px-4 text-sm font-semibold text-black transition-colors hover:bg-[#FFD040] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60">Pesquisar</button>
+    </form>
+  )
+}
