@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 
 export default function RedesCablagemHelpdeskPage() {
   return (
-    <div className="brand-legacy-page flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
       <section className="bg-black py-16 md:py-24">
         <div className="container px-4 md:px-6">
@@ -328,7 +328,7 @@ export default function RedesCablagemHelpdeskPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-gray-light brand-gold-panel">
+      <section className="py-16 md:py-24 bg-gray-light">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <h2 className="text-3xl font-bauhaus tracking-tighter sm:text-4xl md:text-5xl text-yellow-400">

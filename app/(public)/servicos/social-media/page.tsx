@@ -247,7 +247,7 @@ const SocialMediaPage = () => {
         </section>
 
         {/* CTA */}
-        <section className="section-padding bg-obys-near-black border-t border-obys-border-dark brand-gold-panel">
+        <section className="section-padding bg-obys-near-black border-t border-obys-border-dark">
           <div className="obys-container text-center">
             <AnimatedSection animation="fade-up">
               <span className="text-label text-obys-gold mb-6 block">Próximo passo</span>

@@ -18,7 +18,7 @@ import { CookiePreferencesButton } from './tracking-consent'
 
 export function SiteFooter() {
   return (
-    <footer id="footer" className="brand-gold-panel border-t border-obys-border-dark">
+    <footer id="footer" className="bg-obys-near-black border-t border-obys-border-dark">
       <div className="obys-container--wide mx-auto px-6 lg:px-10">
         <div className="section-padding">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
@@ -100,9 +100,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-      </div>
-      <div className="brand-white-panel border-t border-black/15">
-        <div className="obys-container--wide mx-auto px-6 lg:px-10 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="border-t border-obys-border-dark py-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="font-body text-obys-text-muted text-xs">
             &copy; {new Date().getFullYear()} ABIPTOM, SARL. Todos os direitos reservados.
           </p>

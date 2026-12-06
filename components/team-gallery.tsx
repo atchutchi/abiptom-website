@@ -26,7 +26,7 @@ function Portrait({ index, position }: { index: number; position: MotionValue<nu
           fill
           sizes="(max-width: 900px) 160px, 240px"
           loading={Math.abs(index - galleryStartIndex) <= 3 ? "eager" : "lazy"}
-          style={{ objectFit: "cover", objectPosition: member.position }}
+          style={{ objectFit: "cover", objectPosition: member.position, transform: `scale(${"scale" in member ? member.scale : 1})`, transformOrigin: member.position }}
           draggable={false}
         />
         <figcaption className={styles.caption}>
@@ -44,6 +44,7 @@ export function TeamGallery() {
   const smoothPosition = useSpring(position, { stiffness: 115, damping: 28, mass: 0.8 })
   const displayedPosition = reducedMotion ? position : smoothPosition
   const [selected, setSelected] = useState(galleryStartIndex)
+  const selectedMember = galleryTeam[selected]
   const selectedRef = useRef(galleryStartIndex)
   const velocity = useRef(0)
   const frame = useRef<number | null>(null)
@@ -162,6 +163,10 @@ export function TeamGallery() {
         </ul>
       </div>
 
+      <div className={styles.selectedMember} aria-live="polite" aria-atomic="true" data-selected-member>
+        <p className={styles.selectedName}>{selectedMember.name}</p>
+        <p className={styles.selectedRole}>{"fullRole" in selectedMember ? selectedMember.fullRole : selectedMember.role}</p>
+      </div>
       <div className={styles.galleryFooter}>
         <p id="team-gallery-instructions" className={styles.instructions}>
           <span className={styles.mouseHint}>Move o rato ou usa as setas para conhecer a equipa</span>
@@ -173,7 +178,6 @@ export function TeamGallery() {
           <button type="button" onClick={() => moveBy(1)} aria-label="Mostrar pessoa seguinte"><ArrowRight size={17} /></button>
         </div>
       </div>
-      <p className="sr-only" aria-live="polite" aria-atomic="true">Ao centro: {galleryTeam[selected].name}, {galleryTeam[selected].role}.</p>
     </div>
   )
 }

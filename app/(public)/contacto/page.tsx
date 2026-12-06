@@ -147,7 +147,7 @@ const ContactPage = () => {
             <div className="grid gap-16 lg:grid-cols-2">
               {/* Info */}
               <AnimatedSection animation="fade-right">
-                <div className="brand-gold-panel space-y-10 p-8 lg:p-10">
+                <div className="space-y-10">
                   <div>
                     <h2 className="heading-subsection text-white mb-6">Fale Conosco</h2>
                     <p className="body-base text-obys-text-secondary">

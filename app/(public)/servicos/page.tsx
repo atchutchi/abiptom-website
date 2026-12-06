@@ -192,7 +192,7 @@ const ServicesPage = () => {
         </section>
 
         {/* CTA */}
-        <section className="section-padding bg-obys-dark border-t border-obys-border-dark brand-gold-panel">
+        <section className="section-padding bg-obys-dark border-t border-obys-border-dark">
           <div className="obys-container text-center">
             <AnimatedSection animation="scale-up">
               <h2 className="heading-hero text-white mb-8">

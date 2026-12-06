@@ -133,7 +133,7 @@ const CareersPage = () => {
             <div className="grid gap-16 lg:grid-cols-2">
               {/* Info */}
               <AnimatedSection animation="fade-right">
-                <div className="brand-gold-panel space-y-10 p-8 lg:p-10">
+                <div className="space-y-10">
                   <div>
                     <h2 className="heading-subsection text-white mb-6">
                       Por que trabalhar na ABIPTOM?

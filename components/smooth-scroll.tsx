@@ -18,6 +18,8 @@ export const SmoothScroll = ({ children }: SmoothScrollProps) => {
     if (prefersReducedMotion) return
 
     const lenis = new Lenis({
+      anchors: true,
+      autoRaf: true,
       duration: 1.2,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       touchMultiplier: 2,
@@ -25,12 +27,6 @@ export const SmoothScroll = ({ children }: SmoothScrollProps) => {
     })
 
     lenisRef.current = lenis
-
-    const raf = (time: number) => {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-    requestAnimationFrame(raf)
 
     document.body.classList.add("has-scroll-smooth")
 

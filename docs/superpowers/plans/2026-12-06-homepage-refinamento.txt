@@ -1,0 +1,27 @@
+# Página inicial ABIPTOM: refinamento e reposição de cores
+
+Goal: Implementar as melhorias aprovadas na avaliação da página inicial, mantendo a galeria da equipa com Atchutchi ao centro e apresentar apenas uma versão de teste.
+Architecture: Reutilizar Next.js, componentes, fotografias aprovadas e conteúdo real de case-studies. Repor os estilos anteriores ao commit 83a4704 no site e Core, conservando José Bondi e o cargo autorizado. Não alterar autenticação, base de dados ou operações financeiras.
+Tech Stack: Next.js, React, CSS Modules, Tailwind e Framer Motion existentes.
+Spec: Pedido do utilizador de 6 de Dezembro e Avaliacao-Homepage-20261206/avaliacao.txt.
+
+Restrições: preto como base, amarelo como destaque sem regra 60/30/10. Core com vidro fosco escuro anterior. Manter nomes, cargos, 16 fotografias, ordem e comportamento do carrossel. Não publicar ou enviar dados a serviços externos.
+
+Review Focus: galeria centrada no arranque e depois de várias voltas; cargos compridos legíveis a 390 px; chat sem sobrepor controlos; projectos com legenda permanente sem hover; navegação, foco e apresentação com movimento reduzido.
+
+- [x] Repor cores anteriores, preservando a actualização de José.
+- [x] Rever título, segunda acção e navegação pública em computador.
+- [x] Aproximar três projectos reais da abertura, com legendas permanentes.
+- [x] Encurtar serviços e apresentação, retirar faixa repetida e uniformizar o tratamento por tu.
+- [x] Melhorar enquadramento e legenda da galeria sem mudar ordem ou movimento.
+- [x] Retirar aviso fictício e animação contínua do chat, evitar sobreposição.
+- [x] Verificar galeria, tipos, lint, Core e isolamento da pré-visualização.
+- [x] Rever no browser a 390 px e em computador, compilar e entregar teste.
+
+Validação: TypeScript e ESLint dos componentes alterados sem erros. Passaram os 4 testes da galeria, os 135 testes Core e as 24 verificações HTTP de isolamento da versão compilada. Compilação Next.js com webpack concluída. Revisão de código independente sem problemas P1 ou P2 pendentes.
+
+Browser: 16 fotografias e Atchutchi ao centro no arranque. Setas, End, retorno ao centro e cargos completos de Sweline, Clayton e José verificados. Ligação Ver projectos termina com a secção abaixo do cabeçalho fixo. Legendas de projectos permanentes. A 390 px, sem deslocação horizontal da página, nome seleccionado a 16 px e cargo a 14 px. Menu abre e fecha por Escape. Chat abre e fecha sem envio de mensagens e sem contador fictício. Versão compilada abriu sem erros JavaScript no primeiro carregamento verificado. Tema Core frost anterior confirmado no browser e diff de core e app/(core) relativamente a 85cbad9 vazio.
+
+Correcções encontradas na verificação: activar anchors e autoRaf do Lenis para a ligação interna funcionar e libertar correctamente o ciclo de animação. O template público passa a mostrar conteúdo desde a renderização inicial, evitando ocultar a página caso a hidratação falhe.
+
+Entrega local em http://127.0.0.1:3106/. Capturas em C:/Users/binta/Documents/Abiptom/Validacao-Homepage-Refinada-20261206. Produção e dados preservados. A actualização de segurança do Next.js permanece pendente antes de publicar.

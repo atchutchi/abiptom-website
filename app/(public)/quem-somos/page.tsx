@@ -178,7 +178,7 @@ const AboutPage = () => {
         </section>
 
         {/* Metrics */}
-        <section className="section-padding-sm bg-obys-near-black border-y border-obys-border-dark brand-gold-panel">
+        <section className="section-padding-sm bg-obys-near-black border-y border-obys-border-dark">
           <div className="obys-container--wide mx-auto px-6 lg:px-10">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               {metrics.map((metric, i) => (
@@ -301,7 +301,7 @@ const AboutPage = () => {
         </section>
 
         {/* CTA */}
-        <section className="section-padding bg-obys-dark border-t border-obys-border-dark brand-gold-panel">
+        <section className="section-padding bg-obys-dark border-t border-obys-border-dark">
           <div className="obys-container text-center">
             <AnimatedSection animation="scale-up">
               <h2 className="heading-hero text-white mb-8">

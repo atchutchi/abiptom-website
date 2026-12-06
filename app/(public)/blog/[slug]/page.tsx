@@ -64,7 +64,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <ul className="font-body space-y-3">{item.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-white">{source.label}</a></li>)}</ul>
         </section>
       </div>
-      <section className="section-padding bg-obys-near-black border-t border-obys-border-dark brand-gold-panel">
+      <section className="section-padding bg-obys-near-black border-t border-obys-border-dark">
         <div className="obys-container mx-auto px-6 lg:px-10">
           <h2 className="heading-section mb-6">Uma solução para a sua organização</h2>
           <p className="font-body text-lg text-obys-text-secondary max-w-3xl mb-8">{item.request}</p>

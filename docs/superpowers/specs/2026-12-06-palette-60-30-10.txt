@@ -1,5 +1,7 @@
 Paleta ABIPTOM no site e na área restrita
 
+Estado: substituída pelo pedido posterior de 6 de Dezembro de 2026. O utilizador rejeitou esta distribuição e pediu reposição das cores anteriores. Não aplicar a regra 60/30/10. Ver docs/superpowers/plans/2026-12-06-homepage-refinamento.txt.
+
 Pedido do utilizador: 60% preto, 30% amarelo e 10% branco. Confirmou aplicação ao site público e à área administrativa.
 
 Interpretar as percentagens como distribuição visual aproximada das superfícies de marca. Fotografias, mapas e cores semânticas de erro ou estado não são quotas de píxeis. Conservar as cores de alerta necessárias para distinguir situações operacionais.

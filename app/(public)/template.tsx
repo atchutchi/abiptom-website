@@ -6,7 +6,7 @@ import type { ReactNode } from "react"
 const Template = ({ children }: { children: ReactNode }) => {
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       transition={{
         duration: 0.5,
