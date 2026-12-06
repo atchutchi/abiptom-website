@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { TeamPortrait } from "@/components/team-portrait"
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react"
 import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion"
@@ -20,14 +20,11 @@ function Portrait({ index, position }: { index: number; position: MotionValue<nu
   return (
     <motion.li className={styles.portrait} style={{ transform }}>
       <figure>
-        <Image
+        <TeamPortrait
           src={`/images/team/portraits-dark/${member.image}.webp`}
           alt={member.name}
-          fill
-          sizes="(max-width: 900px) 160px, 240px"
+          sizes="(max-width: 900px) 330px, 440px"
           loading={Math.abs(index - galleryStartIndex) <= 3 ? "eager" : "lazy"}
-          style={{ objectFit: "cover", objectPosition: member.position, transform: `scale(${"scale" in member ? member.scale : 1})`, transformOrigin: member.position }}
-          draggable={false}
         />
         <figcaption className={styles.caption}>
           <span className={styles.memberName}>{member.name}</span>

@@ -2,6 +2,7 @@ import { pageMetadata } from '@/lib/seo'
 export const metadata = pageMetadata('/quem-somos')
 
 import Image from "next/image"
+import { TeamPortrait } from "@/components/team-portrait"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -33,7 +34,6 @@ const team = [
     name: "Sweline J. Mota Sambú",
     role: "Coordenadora Administrativa e Operações, Relações Institucionais e Jurista",
     image: "/images/team/portraits-dark/sweline.webp",
-    avatarFit: "contain" as const,
     bio: "Responsável pela coordenação administrativa e operacional da ABIPTOM, assegurando também as relações institucionais e o apoio jurídico. Licenciada em Direito, com pós-graduações em Direito Bancário e Direito Penal Ambiental.",
   },
   {
@@ -278,13 +278,10 @@ const AboutPage = () => {
                 <AnimatedSection key={member.name} animation="fade-up" delay={i * 80}>
                   <div className="group border border-obys-border-dark p-6 lg:p-8 hover:border-obys-gold transition-colors duration-obys bg-obys-near-black hover:bg-obys-dark/50 h-full">
                     <div className="relative w-24 h-24 rounded-full overflow-hidden mb-6 border border-obys-border-dark bg-[#222222] group-hover:border-obys-gold transition-colors duration-obys">
-                      <Image
+                      <TeamPortrait
                         alt={member.name}
-                        className="object-cover"
                         src={member.image}
-                        style={{ objectPosition: "center top", objectFit: "avatarFit" in member ? member.avatarFit : "cover" }}
-                        fill
-                        sizes="96px"
+                        sizes="200px"
                       />
                     </div>
                     <h3 className="font-display text-xl text-white mb-1 group-hover:text-obys-gold transition-colors duration-obys">
