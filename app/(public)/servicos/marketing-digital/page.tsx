@@ -210,7 +210,7 @@ const MarketingDigitalPage = () => {
         </section>
 
         {/* CTA */}
-        <section className="section-padding bg-obys-near-black border-t border-obys-border-dark">
+        <section className="section-padding bg-obys-near-black border-t border-obys-border-dark brand-gold-panel">
           <div className="obys-container text-center">
             <AnimatedSection animation="scale-up">
               <h2 className="heading-hero text-white font-display mb-8">

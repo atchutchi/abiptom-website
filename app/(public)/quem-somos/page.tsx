@@ -97,8 +97,8 @@ const team = [
     bio: "Criativo e versátil, traz uma visão contemporânea ao design da ABIPTOM, aliando sensibilidade estética e domínio técnico na criação de identidades visuais, materiais gráficos e conteúdos digitais de impacto.",
   },
   {
-    name: "José",
-    role: "Videomaker",
+    name: "José Bondi",
+    role: "Técnico Informático e Audiovisual",
     image: "/images/team/portraits-dark/jose.webp",
     bio: "Responsável pela captação e edição de conteúdos audiovisuais para projetos institucionais e promocionais.",
   },
@@ -178,7 +178,7 @@ const AboutPage = () => {
         </section>
 
         {/* Metrics */}
-        <section className="section-padding-sm bg-obys-near-black border-y border-obys-border-dark">
+        <section className="section-padding-sm bg-obys-near-black border-y border-obys-border-dark brand-gold-panel">
           <div className="obys-container--wide mx-auto px-6 lg:px-10">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               {metrics.map((metric, i) => (
@@ -301,7 +301,7 @@ const AboutPage = () => {
         </section>
 
         {/* CTA */}
-        <section className="section-padding bg-obys-dark border-t border-obys-border-dark">
+        <section className="section-padding bg-obys-dark border-t border-obys-border-dark brand-gold-panel">
           <div className="obys-container text-center">
             <AnimatedSection animation="scale-up">
               <h2 className="heading-hero text-white mb-8">

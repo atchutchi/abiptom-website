@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 }
 
 export default function CoreRootLayout({ children }: { children: ReactNode }) {
-  return <html lang="pt-PT"><head><link rel="stylesheet" href="/core-assets/core.css" /></head><body className={`${body.variable} ${heading.variable} min-h-screen antialiased`}>{children}</body></html>
+  return <html lang="pt-PT"><head><link rel="stylesheet" href="/core-assets/core.css" /></head><body className={`core-brand-theme ${body.variable} ${heading.variable} min-h-screen antialiased`}>{children}</body></html>
 }

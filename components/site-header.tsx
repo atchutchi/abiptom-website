@@ -153,7 +153,7 @@ export function SiteHeader() {
               </div>
 
               <motion.div
-                className="lg:w-96 px-8 lg:px-12 flex flex-col justify-end lg:justify-center gap-8 mt-8 lg:mt-0"
+                className="brand-gold-panel brand-menu-contact lg:w-96 px-8 lg:px-12 flex flex-col justify-end lg:justify-center gap-8 mt-8 lg:mt-0"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.4 }}

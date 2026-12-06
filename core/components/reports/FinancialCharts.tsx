@@ -9,8 +9,8 @@ const compact = new Intl.NumberFormat('pt-PT', { notation: 'compact', maximumFra
 const amountConfig = { value: { label: 'Montante', color: '#f5b800' } } satisfies ChartConfig;
 const series = {
   recebido: { label: 'Recebido', color: '#f5b800' },
-  despesas: { label: 'Despesas', color: '#81b5ff' },
-  saldo: { label: 'Saldo global', color: '#7dd3b0' },
+  despesas: { label: 'Despesas', color: '#ffffff' },
+  saldo: { label: 'Saldo global', color: '#c9a953' },
 } satisfies ChartConfig;
 
 export function FinancialBarChart({ title, description, data }: { title: string; description: string; data: FinancialDatum[] }) {
@@ -30,7 +30,7 @@ export function FinancialBarChart({ title, description, data }: { title: string;
               <ReferenceLine x={0} stroke="var(--muted-foreground)" />
               <ChartTooltip cursor={{ fill: 'var(--muted)' }} content={<ChartTooltipContent labelFormatter={(_, payload) => payload?.[0]?.payload?.label} formatter={value => <span className="font-semibold tabular-nums">{formatCurrency(Number(value))}</span>} />} />
               <Bar dataKey="value" radius={4} maxBarSize={24} isAnimationActive={false}>
-                {data.map((row, index) => <Cell key={row.label} fill={row.value < 0 ? '#e99f95' : index % 2 ? '#81b5ff' : '#f5b800'} />)}
+                {data.map((row, index) => <Cell key={row.label} fill={row.value < 0 ? '#e99f95' : index % 2 ? '#ffffff' : '#f5b800'} />)}
               </Bar>
             </BarChart>
           </ChartContainer>

@@ -322,7 +322,7 @@ const DesenvolvimentoWebPage = () => {
         </section>
 
         {/* CTA */}
-        <section className="section-padding bg-obys-near-black border-t border-obys-border-dark">
+        <section className="section-padding bg-obys-near-black border-t border-obys-border-dark brand-gold-panel">
           <div className="obys-container text-center">
             <AnimatedSection animation="scale-up">
               <span className="text-label text-obys-gold mb-6 block">Próximo passo</span>

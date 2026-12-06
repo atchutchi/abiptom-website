@@ -1,0 +1,106 @@
+/* Core brand composition: black 60%, ABIPTOM yellow 30%, white 10%.
+   Navigation carries yellow; working surfaces retain dark frosted glass. */
+.core-brand-theme {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #1b1d20;
+  --card-foreground: #ffffff;
+  --popover: #23262a;
+  --popover-foreground: #ffffff;
+  --primary: #f5b800;
+  --primary-foreground: #0a0a0a;
+  --secondary: #2c2d30;
+  --secondary-foreground: #ffffff;
+  --muted: #272a2f;
+  --muted-foreground: #c0c0c0;
+  --accent: #332c19;
+  --accent-foreground: #f5b800;
+  --border: #3a3d43;
+  --input: #50545d;
+  --ring: #f5b800;
+  --brand-ink: #ffffff;
+  --brand-ink-soft: #222222;
+  --brand-paper: #0a0a0a;
+  --brand-card: #1b1d20;
+  --brand-muted: #c0c0c0;
+  --brand-muted-light: #b0b4bd;
+  --brand-line: #3a3d43;
+  --brand-gold-dark: #ffd040;
+  --brand-gold-soft: #332c19;
+  --chart-1: #f5b800;
+  --chart-2: #ffffff;
+  --chart-3: #c9a953;
+  --chart-4: #e7e3da;
+  --chart-5: #b0b0b0;
+  color-scheme: dark;
+  background: #0a0a0a;
+  color: #ffffff;
+}
+.core-brand-theme .admin-surface[data-admin-theme] {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card-foreground: #ffffff;
+  --brand-ink: #ffffff;
+  --chart-2: #ffffff;
+  --chart-3: #c9a953;
+}
+
+.core-brand-theme [data-slot="auth-shell"] { background: #0a0a0a; }
+.core-brand-theme [data-slot="auth-card"] { background: #1b1d20; color: #ffffff; }
+.core-brand-theme [data-slot="auth-heading"] {
+  --brand-ink: #0a0a0a;
+  --brand-muted: #29220d;
+  background: #f5b800;
+  color: #0a0a0a;
+  margin: -2rem -2rem 0;
+  padding: 2rem;
+  border-radius: 1rem 1rem 0 0;
+}
+.core-brand-theme [data-slot="auth-heading"] :where(p, h1) { color: inherit; }
+
+@layer utilities {
+  .core-brand-theme :is(.bg-gray-50, .bg-gray-100, .bg-gray-200) { background-color: #25272c !important; }
+  .core-brand-theme :is(.bg-gray-800, .bg-gray-900, .bg-gray-950) { background-color: #15171a !important; }
+  .core-brand-theme :is(.text-gray-950, .text-gray-900, .text-gray-800, .text-gray-700) { color: #ffffff !important; }
+  .core-brand-theme :is(.text-gray-600, .text-gray-500, .text-gray-400) { color: #c0c0c0 !important; }
+  .core-brand-theme :is([data-slot="button"], button[data-variant], a[data-variant])[data-variant="default"] {
+    background: #f5b800 !important;
+    color: #0a0a0a !important;
+    border-color: #f5b800;
+  }
+  .core-brand-theme :is([data-slot="button"], button[data-variant], a[data-variant])[data-variant="default"]:hover { background: #ffd040 !important; }
+  .core-brand-theme :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]), textarea, select, [data-slot="select-trigger"]) {
+    background-color: #202328 !important;
+    color: #ffffff;
+  }
+  .core-brand-theme :is(input, textarea)::placeholder { color: #c0c0c0; opacity: 1; }
+
+  .core-brand-theme :is([data-slot="sidebar"], [data-slot="admin-header"]) {
+    --brand-ink: #0a0a0a;
+    --brand-muted: #29220d;
+    --muted-foreground: #29220d;
+    --sidebar-foreground: #0a0a0a;
+    --sidebar-accent: #0a0a0a;
+    --sidebar-accent-foreground: #ffffff;
+    color-scheme: light;
+    color: #0a0a0a;
+    background: #f5b800 !important;
+    border-color: rgb(10 10 10 / 20%) !important;
+  }
+  .core-brand-theme :is([data-slot="sidebar"], [data-slot="admin-header"]) :where(p, span, a, button, svg) { color: inherit !important; }
+  .core-brand-theme :is([data-slot="sidebar"], [data-slot="admin-header"]) :where(a, button):focus-visible { outline-color: #0a0a0a !important; }
+  .core-brand-theme [data-slot="sidebar"] nav a:hover { background: rgb(10 10 10 / 10%); }
+  .core-brand-theme [data-slot="sidebar"] nav a[aria-current="page"] {
+    color: #ffffff !important;
+    background: #0a0a0a !important;
+    box-shadow: inset 3px 0 0 #ffffff;
+  }
+  .core-brand-theme [data-slot="sidebar"] [data-slot="avatar-fallback"],
+  .core-brand-theme [data-slot="admin-header"] [data-slot="message-count"] { color: #ffffff !important; background: #0a0a0a !important; }
+  .core-brand-theme [data-slot="admin-header"] [data-slot="button"] { background: transparent !important; border-color: rgb(10 10 10 / 35%); }
+  .core-brand-theme [data-slot="admin-header"] [data-slot="button"]:hover { background: rgb(10 10 10 / 10%) !important; }
+
+  @supports (backdrop-filter: blur(16px)) {
+    .core-brand-theme :is([data-slot="sidebar"], [data-slot="admin-header"]) { background: rgb(245 184 0 / 94%) !important; }
+  }
+}

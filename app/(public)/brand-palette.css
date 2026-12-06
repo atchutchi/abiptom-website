@@ -1,0 +1,87 @@
+/* Public website composition: black 60%, ABIPTOM yellow 30%, white 10%.
+   These are visual roles, not pixel quotas for photographs or long articles. */
+.abiptom-public {
+  --brand-black: #0a0a0a;
+  --brand-yellow: #f5b800;
+  --brand-white: #ffffff;
+  --bg-primary: var(--brand-black);
+  --text-primary: var(--brand-white);
+  --text-secondary: rgb(255 255 255 / 0.8);
+  --text-muted: rgb(255 255 255 / 0.68);
+  --accent-gold: var(--brand-yellow);
+  background-color: var(--brand-black);
+}
+
+.abiptom-public main h1,
+.abiptom-public main h1 :where(span) {
+  color: var(--brand-yellow);
+}
+
+/* Older service pages use a light palette. Keep the same content and layout. */
+.abiptom-public .brand-legacy-page :where(.bg-white, .bg-gray-light, .bg-gray-50, .bg-gray-100) {
+  background-color: #151515;
+}
+.abiptom-public .brand-legacy-page :where(h2, h3, .text-black, .text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600, .text-gray-dark) {
+  color: var(--brand-white);
+}
+.abiptom-public .brand-legacy-page :where(.text-yellow, .text-yellow-400, .text-yellow-500) {
+  color: var(--brand-yellow);
+}
+.abiptom-public .brand-legacy-page :where(.bg-yellow, .bg-yellow-400, .bg-yellow-500) {
+  background-color: var(--brand-yellow);
+}
+.abiptom-public .brand-legacy-page :is(.bg-yellow, .bg-yellow-400, .bg-yellow-500) {
+  --text-primary: var(--brand-black);
+  --text-secondary: rgb(10 10 10 / 0.82);
+  --text-muted: rgb(10 10 10 / 0.75);
+  color: var(--brand-black);
+}
+.abiptom-public .brand-legacy-page :is(.bg-yellow, .bg-yellow-400, .bg-yellow-500) :where(h2, h3, p, span, div, li, svg, a, button) { color: inherit; }
+
+.abiptom-public .brand-gold-panel,
+.abiptom-public .brand-white-panel {
+  --text-primary: var(--brand-black);
+  --text-secondary: rgb(10 10 10 / 0.82);
+  --text-muted: rgb(10 10 10 / 0.75);
+  color: var(--brand-black);
+}
+.abiptom-public .brand-gold-panel { background-color: var(--brand-yellow); }
+.abiptom-public .brand-white-panel { background-color: var(--brand-white); }
+
+.abiptom-public :is(.brand-gold-panel, .brand-white-panel) :where(h1, h2, h3, h4, p, span, div, a, button, li, svg) {
+  color: inherit;
+}
+.abiptom-public :is(.brand-gold-panel, .brand-white-panel) :where(.border-obys-border-dark, .border-obys-gold) {
+  border-color: rgb(10 10 10 / 0.3);
+}
+.abiptom-public :is(.brand-gold-panel, .brand-white-panel) :is(a, button):focus-visible {
+  outline: 2px solid var(--brand-black);
+  outline-offset: 4px;
+}
+.abiptom-public :is(.brand-gold-panel, .brand-white-panel) a:hover,
+.abiptom-public .brand-white-panel button:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.abiptom-public .brand-gold-panel :is(a, button).bg-obys-gold,
+.abiptom-public .brand-gold-panel :is(a, button).bg-black {
+  background: var(--brand-black);
+  color: var(--brand-white);
+}
+.abiptom-public .brand-gold-panel :is(.bg-obys-dark, .bg-obys-near-black, .bg-gray-800, .bg-black) {
+  --text-primary: var(--brand-white);
+  --text-secondary: rgb(255 255 255 / 0.8);
+  --text-muted: rgb(255 255 255 / 0.68);
+  color: var(--brand-white);
+}
+.abiptom-public .brand-gold-panel :is(a, button).border-obys-gold { color: var(--brand-black); border-color: var(--brand-black); }
+.abiptom-public .brand-gold-panel :is(a, button).bg-obys-gold:hover,
+.abiptom-public .brand-gold-panel :is(a, button).bg-black:hover,
+.abiptom-public .brand-gold-panel :is(a, button).border-obys-gold:hover {
+  background: #222222;
+  color: var(--brand-white);
+  text-decoration: none;
+}
+
+.abiptom-public .brand-menu-contact { padding: 32px; }
+@media (min-width: 1024px) {
+  .abiptom-public .brand-menu-contact { width: 30%; min-width: 320px; }
+}

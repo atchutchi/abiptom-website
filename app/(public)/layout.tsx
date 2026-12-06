@@ -1,5 +1,6 @@
 import type React from "react"
 import "@/app/globals.css"
+import "./brand-palette.css"
 import type { Metadata } from "next"
 import { getSiteOrigin } from "@/lib/site"
 import { barlow, barlowCondensed } from "@/lib/brand-fonts"
@@ -88,7 +89,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
     <html lang="pt-PT" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen font-body antialiased bg-obys-near-black text-white",
+          "abiptom-public min-h-screen font-body antialiased bg-obys-near-black text-white",
           barlowCondensed.variable,
           barlow.variable
         )}

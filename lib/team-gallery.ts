@@ -34,7 +34,7 @@ export const galleryTeam = [
   { name: "Ianna Silva", role: "Host de Social Media", image: "ianna", position: "50% 0%" },
   { name: "Amelissa Barreto Duarte", role: "Design gráfico", image: "amelissa", position: "50% 10%" },
   { name: "Carlos Rittos dos Santos", role: "Design gráfico", image: "carlos", position: "50% 15%" },
-  { name: "José", role: "Videomaker", image: "jose", position: "50% 15%" },
+  { name: "José Bondi", role: "Técnico Informático e Audiovisual", image: "jose", position: "50% 15%" },
 ] as const
 
 export const galleryStartIndex = galleryTeam.findIndex(member => member.image === "atchutchi")

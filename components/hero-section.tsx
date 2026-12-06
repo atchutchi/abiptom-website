@@ -18,6 +18,7 @@ export function HeroSection() {
         </Link>
       </div>
       <TeamGallery />
+      <div className={`brand-gold-panel ${styles.serviceBand}`}>
       <div className={styles.services}>
         <Link href="/servicos">
           <h2>Websites e software</h2>
@@ -31,6 +32,7 @@ export function HeroSection() {
           <h2>Conhece a nossa equipa <ArrowRight size={15} aria-hidden="true" /></h2>
           <p>Pessoas, competências e criatividade. Descobre quem faz acontecer.</p>
         </Link>
+      </div>
       </div>
     </section>
   )

@@ -10,7 +10,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs"
 
 export default function DesenvolvimentoSoftwarePage() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="brand-legacy-page flex flex-col min-h-screen">
       {/* Hero Section */}
       <section className="bg-black py-16 md:py-24">
         <div className="container px-4 md:px-6">
@@ -367,7 +367,7 @@ export default function DesenvolvimentoSoftwarePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-gray-light">
+      <section className="py-16 md:py-24 bg-gray-light brand-gold-panel">
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <h2 className="text-3xl font-bauhaus tracking-tighter sm:text-4xl md:text-5xl text-yellow">

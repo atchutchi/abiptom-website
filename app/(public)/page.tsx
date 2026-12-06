@@ -114,7 +114,7 @@ const Home = () => {
 
         {/* About Preview */}
         <section
-          className="section-padding bg-obys-dark"
+          className="section-padding bg-obys-dark brand-gold-panel"
           aria-labelledby="about-heading"
         >
           <div className="obys-container--wide mx-auto px-6 lg:px-10">
@@ -243,7 +243,7 @@ const Home = () => {
 
         {/* CTA */}
         <section
-          className="section-padding bg-obys-near-black"
+          className="section-padding bg-obys-near-black brand-gold-panel"
           aria-labelledby="cta-heading"
         >
           <div className="obys-container text-center">
