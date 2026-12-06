@@ -1,7 +1,9 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
-import { featuredBlogPost } from "@/lib/data/published-blog-posts"
+import { publishedBlogPosts } from "@/lib/data/published-blog-posts"
+import { partnershipNews } from "@/lib/data/partnership-news"
+import { HomeNewsCarousel } from "@/components/home-news-carousel"
 import { pageMetadata } from "@/lib/seo"
 import { Button } from "@/components/ui/button"
 import { PortfolioPreview } from "@/app/(public)/components/portfolio-preview"
@@ -9,6 +11,9 @@ import { ClientLogos } from "@/components/client-logos"
 import { HeroSection } from "@/components/hero-section"
 
 export const metadata = pageMetadata('/')
+
+const newsPosts = [partnershipNews, ...publishedBlogPosts.filter(post => post.slug !== partnershipNews.slug)]
+  .map(({ slug, title, excerpt, date, coverImage }) => ({ slug, title, excerpt, date, coverImage }))
 
 const services = [
   { title: "Design gráfico", description: "Identidade visual, logótipos e materiais que dão consistência à tua marca.", href: "/servicos/design-grafico" },
@@ -82,22 +87,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-obys-dark py-16 md:py-20" aria-labelledby="blog-heading">
+      <section id="noticias" className="scroll-mt-24 bg-obys-dark py-16 md:py-20" aria-labelledby="blog-heading">
         <div className="obys-container--wide mx-auto px-6 lg:px-10">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <h2 id="blog-heading" className="font-display text-4xl text-white md:text-5xl">Por dentro dos projectos.</h2>
             <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 text-sm text-obys-gold hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold">Ver todos os artigos <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
-          <Link href={`/blog/${featuredBlogPost.slug}`} className="group grid items-center gap-7 md:grid-cols-2 md:gap-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-obys-gold">
-            <div className="relative aspect-video overflow-hidden bg-obys-near-black">
-              <Image src={featuredBlogPost.coverImage} alt={featuredBlogPost.title} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" />
-            </div>
-            <div>
-              <p className="mb-3 text-sm text-white/65">{new Date(featuredBlogPost.date).toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</p>
-              <h3 className="font-display text-2xl leading-tight text-white transition-colors group-hover:text-obys-gold md:text-3xl">{featuredBlogPost.title}</h3>
-              <p className="mt-4 text-base leading-relaxed text-white/75">{featuredBlogPost.excerpt}</p>
-            </div>
-          </Link>
+          <HomeNewsCarousel posts={newsPosts} />
         </div>
       </section>
 
