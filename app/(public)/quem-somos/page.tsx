@@ -79,6 +79,18 @@ const team = [
     bio: "Com um sorriso contagiante, carisma e uma energia positiva, Nancy traz entusiasmo e dedicação para representar as marcas em frente às câmaras, participando na criação de vídeos, campanhas publicitárias e conteúdos para redes sociais.",
   },
   {
+    name: "Indira dos Santos",
+    role: "Host de Social Media",
+    image: "/images/team/portraits-dark/indira.webp",
+    bio: "Integra a equipa de Host de Social Media da ABIPTOM.",
+  },
+  {
+    name: "Chisiliana da Costa",
+    role: "Host de Social Media",
+    image: "/images/team/portraits-dark/chisiliana.webp",
+    bio: "Integra a equipa de Host de Social Media da ABIPTOM.",
+  },
+  {
     name: "Amelissa Barreto Duarte",
     role: "Designer Gráfico",
     image: "/images/team/portraits-dark/amelissa.webp",
