@@ -7,6 +7,8 @@ const frames: Record<string, { width: number; height: number; crop: [number, num
   abdul: { width: 640, height: 829, crop: [132, 172, 448] },
   valbert: { width: 640, height: 681, crop: [70, 5, 500] },
   nancy: { width: 640, height: 870, crop: [105, 0, 470] },
+  indira: { width: 640, height: 1137, crop: [40, 165, 560] },
+  chisiliana: { width: 640, height: 853, crop: [185, 105, 290] },
   adjania: { width: 640, height: 800, crop: [80, 0, 480] },
   alison: { width: 640, height: 857, crop: [70, 40, 535] },
   arianna: { width: 640, height: 832, crop: [133, 174, 370] },

@@ -22,7 +22,7 @@ The site features an immersive, dark cinematic design inspired by award-winning 
 **Key highlights:**
 
 - Public website and ABIPTOM Core on the same domain, with separate public and restricted layouts
-- Interactive gallery of 16 team members, with Atchutchi initially centred
+- Interactive gallery of 18 team members, with Atchutchi initially centred
 - Accessible homepage news carousel with automatic playback and manual controls
 - Editorial blog with featured news, search, category and topic filters
 - Published local articles remain available when Contentful is not configured or unavailable
@@ -96,7 +96,7 @@ Fonts are served locally from `assets/fonts` using `next/font/local`.
 ### Homepage
 
 - **Team-led hero** with a clear service message, quotation CTA and project shortcut
-- **Interactive team gallery** with 16 dark-background portraits, Atchutchi initially at the centre, Emerson and Clayton beside him, pointer movement, drag, arrow controls and a return-to-centre button
+- **Interactive team gallery** with 18 dark-background portraits, Atchutchi initially at the centre, Emerson and Clayton beside him, pointer movement, drag, arrow controls and a return-to-centre button
 - **Project preview** linking to three case studies and the full portfolio
 - **Services overview** with six entry points and a link to the complete services page
 - **About preview** using the photograph of three ABIPTOM colleagues working together
@@ -158,8 +158,8 @@ Local articles are defined in `lib/data/published-blog-posts.ts`, with the partn
 
 - Company overview with asymmetric image layout
 - Company metrics and a Mission, Vision and Values section
-- Team grid with 16 members and consistent dark-background portraits
-- Updated profiles include Ianna Silva, Nancy Da Costa, Adjania Iaia Gomes and José Bondi
+- Team grid with 18 members and consistent dark-background portraits
+- Updated profiles include Ianna Silva, Nancy Da Costa, Indira dos Santos, Chisiliana da Costa, Adjania Iaia Gomes and José Bondi
 - Shared team photograph matches the homepage About section
 
 ### AI Chatbot
