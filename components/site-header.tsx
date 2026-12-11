@@ -6,6 +6,7 @@ import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { BrandIcon } from "./icons/brands"
 import { socialLinks } from "@/lib/social-links"
+import { ChristmasParticles } from "./christmas-particles"
 
 const navLinks = [
   { href: "/", label: "Início" },
@@ -90,6 +91,7 @@ export function SiteHeader() {
                 <Link key={link.href} href={link.href} onClick={() => setIsMenuOpen(false)} className="inline-flex min-h-11 items-center text-sm text-white hover:text-obys-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold">{link.label}</Link>
               ))}
             </nav>
+            <ChristmasParticles suspended={isMenuOpen} />
             <a href="/login" className="inline-flex min-h-11 items-center px-2 font-body text-sm text-white/70 transition-colors hover:text-obys-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obys-gold">Login</a>
           <button
             onClick={toggleMenu}
