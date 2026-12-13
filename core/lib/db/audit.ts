@@ -16,8 +16,11 @@ interface AuditParams {
   userAgent?: string;
 }
 
-export async function insertAuditLog(params: AuditParams) {
-  await dbAdmin.insert(auditLog).values({
+export async function insertAuditLog(
+  params: AuditParams,
+  executor: Pick<typeof dbAdmin, "insert"> = dbAdmin,
+) {
+  await executor.insert(auditLog).values({
     userId: params.userId,
     acao: params.acao,
     entidade: params.entidade,

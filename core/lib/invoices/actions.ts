@@ -529,22 +529,69 @@ export async function updateInvoiceProject(
   return { success: true };
 }
 
-// ─── Delete draft ─────────────────────────────────────────────────────────────
-
-export async function deleteInvoiceDraft(invoiceId: string) {
+// Permanent deletion and its audit record must commit together.
+async function deleteInvoice(
+  invoiceId: string,
+  confirmed: boolean,
+  draftOnly = false,
+) {
   const { user, dbUser } = await getCurrentUser();
-  if (!user || !dbUser) throw new Error("Não autenticado");
-  if (!canManageInvoices(dbUser.role))
-    return { error: "Sem permissão" };
+  if (!user || !dbUser || !dbUser.activo) return { error: "Não autenticado" };
+  if (!isOperationAllowed("invoicesDelete", dbUser.role)) return { error: "Sem permissão" };
+  if (!z.string().uuid().safeParse(invoiceId).success) return { error: "Factura inválida" };
+  if (confirmed !== true) return { error: "Confirma a eliminação definitiva da factura." };
 
-  const invoice = await dbAdmin.query.invoices.findFirst({
-    where: eq(invoices.id, invoiceId),
-  });
-  if (!invoice) return { error: "Factura não encontrada" };
-  if (invoice.estado !== "rascunho")
-    return { error: "Só rascunhos podem ser eliminados" };
+  const hdrs = await headers();
+  let result;
+  try {
+    result = await dbAdmin.transaction(async (tx) => {
+      // FOR UPDATE also conflicts with the FK lock taken by a new payment.
+      // Check payments in a subsequent READ COMMITTED statement after locking.
+      const [invoice] = await tx.select().from(invoices)
+        .where(eq(invoices.id, invoiceId)).limit(1).for("update");
+      if (!invoice) return { error: "Factura não encontrada" };
+      if (draftOnly && invoice.estado !== "rascunho") {
+        return { error: "Só rascunhos podem ser eliminados por esta acção" };
+      }
+      const payment = await tx.query.invoicePayments.findFirst({
+        where: eq(invoicePayments.invoiceId, invoiceId), columns: { id: true },
+      });
+      if (payment || invoice.estado === "paga" || invoice.estado === "paga_parcial") {
+        return { error: "Não é possível eliminar uma factura com pagamentos registados." };
+      }
+      const items = await tx.query.invoiceItems.findMany({
+        where: eq(invoiceItems.invoiceId, invoiceId),
+      });
+      await tx.delete(invoices).where(eq(invoices.id, invoiceId));
+      await insertAuditLog({
+        userId: dbUser.id,
+        acao: "eliminar_factura",
+        entidade: "invoices",
+        entidadeId: invoiceId,
+        dadosAntes: { ...invoice, items },
+        dadosDepois: { eliminada: true, numeroReservado: invoice.numero },
+        ip: hdrs.get("x-forwarded-for") ?? undefined,
+        userAgent: hdrs.get("user-agent") ?? undefined,
+      }, tx);
+      return { success: true };
+    }, { isolationLevel: "read committed" });
+  } catch {
+    return { error: "Não foi possível confirmar a eliminação. Actualiza a página antes de tentar novamente." };
+  }
 
-  await dbAdmin.delete(invoices).where(eq(invoices.id, invoiceId));
+  if (result.error) return result;
   revalidatePath("/admin/invoices");
+  revalidatePath(`/admin/invoices/${invoiceId}`);
+  revalidatePath("/admin/dashboard");
+  revalidatePath("/admin/reports");
   return { success: true };
+}
+
+export async function deleteInvoicePermanently(invoiceId: string, confirmed = false) {
+  return deleteInvoice(invoiceId, confirmed);
+}
+
+// Keep old callers subject to the same CA, payment and audit checks.
+export async function deleteInvoiceDraft(invoiceId: string, confirmed = false) {
+  return deleteInvoice(invoiceId, confirmed, true);
 }

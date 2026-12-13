@@ -13,6 +13,7 @@ export const OPERATION_PERMISSIONS = {
   reportsRead: ["ca", "dg"],
   invoicesRead: ["ca", "dg", "coord"],
   invoicesWrite: ["ca", "dg", "coord"],
+  invoicesDelete: ["ca"],
   expensesRead: ["ca", "dg", "coord"],
   expensesWrite: ["ca", "dg", "coord"],
   projectsRead: ["ca", "dg", "coord"],

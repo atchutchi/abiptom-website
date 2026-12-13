@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { Button } from "@/core/components/ui/button";
 import {
   transitionInvoice,
-  deleteInvoiceDraft,
+  deleteInvoicePermanently,
 } from "@/core/lib/invoices/actions";
 import { useRouter } from "next/navigation";
 import { sendInvoiceEmail } from "@/core/lib/email/actions";
@@ -17,6 +17,9 @@ interface Props {
   canProforma: boolean;
   canDefinitiva: boolean;
   canAnular: boolean;
+  canDelete: boolean;
+  hasPayments: boolean;
+  invoiceLabel: string;
   pdfUrl: string;
   clientEmail?: string;
 }
@@ -27,6 +30,9 @@ export default function InvoiceActions({
   canProforma,
   canDefinitiva,
   canAnular,
+  canDelete,
+  hasPayments,
+  invoiceLabel,
   pdfUrl,
   clientEmail,
 }: Props) {
@@ -56,11 +62,22 @@ export default function InvoiceActions({
     });
   }
 
-  async function handleDelete() {
-    if (!confirm("Eliminar este rascunho?")) return;
-    const res = await deleteInvoiceDraft(invoiceId);
-    if (res?.error) setError(res.error);
-    else router.push("/admin/invoices");
+  function handleDelete() {
+    if (pending || hasPayments || !canDelete) return;
+    if (!confirm(`Eliminar definitivamente ${invoiceLabel}?\n\nA factura e as suas linhas serão apagadas. Esta acção é irreversível e ficará registada na auditoria. O número não será reutilizado.`)) return;
+    setError(null);
+    startTransition(async () => {
+      try {
+        const res = await deleteInvoicePermanently(invoiceId, true);
+        if (res.error) setError(res.error);
+        else {
+          router.push("/admin/invoices");
+          router.refresh();
+        }
+      } catch {
+        setError("Não foi possível confirmar a eliminação. Actualiza a página antes de tentar novamente.");
+      }
+    });
   }
 
   return (
@@ -111,16 +128,23 @@ export default function InvoiceActions({
           </Button>
         )}
 
-        {estado === "rascunho" && (
-          <Button variant="destructive" onClick={handleDelete} disabled={pending}>
+        {canDelete && (
+          <Button variant="destructive" onClick={handleDelete} disabled={pending || hasPayments}
+            aria-describedby={hasPayments ? "invoice-delete-blocked" : undefined}>
             <Trash2 className="size-4" />
-            Eliminar rascunho
+            {pending ? "A processar..." : "Eliminar factura"}
           </Button>
         )}
       </div>
 
+      {canDelete && hasPayments && (
+        <p id="invoice-delete-blocked" className="text-sm text-muted-foreground">
+          A eliminação está bloqueada porque esta factura tem pagamentos registados.
+        </p>
+      )}
+
       {error && (
-        <p className="text-sm text-destructive">{error}</p>
+        <p role="alert" className="text-sm text-destructive">{error}</p>
       )}
     </div>
   );

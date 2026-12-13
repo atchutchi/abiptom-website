@@ -16,6 +16,13 @@ describe("isRoleAllowed", () => {
 });
 
 describe("isOperationAllowed", () => {
+  it("reserva a eliminação de facturas exclusivamente ao perfil CA", () => {
+    expect(isOperationAllowed("invoicesDelete", "ca")).toBe(true);
+    for (const role of ["dg", "coord", "staff"] as const) {
+      expect(isOperationAllowed("invoicesDelete", role)).toBe(false);
+    }
+  });
+
   it("aplica uma matriz única às operações críticas", () => {
     expect(OPERATION_PERMISSIONS.salaryWrite).toEqual(["ca", "dg"]);
     expect(OPERATION_PERMISSIONS.invoicesWrite).toEqual([
