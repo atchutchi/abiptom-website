@@ -15,6 +15,8 @@ import PaymentForm from "@/core/components/forms/PaymentForm";
 import { InvoicePaymentDateEditor } from "@/core/components/forms/InvoicePaymentDateEditor";
 import { InvoiceProjectLinkForm } from "@/core/components/forms/InvoiceProjectLinkForm";
 import { Header } from "@/core/components/layout/Header";
+import { getCurrentUser } from "@/core/lib/auth/session";
+import { isOperationAllowed } from "@/core/lib/auth/authorization";
 
 export const metadata = { title: "Factura - ABIPTOM Core" };
 
@@ -26,6 +28,9 @@ export default async function InvoicePage({
   const { id } = await params;
   const invoice = await getInvoice(id);
   if (!invoice) notFound();
+  const { dbUser } = await getCurrentUser();
+  const canDelete = Boolean(dbUser?.activo && isOperationAllowed("invoicesDelete", dbUser.role));
+  const hasPayments = invoice.payments.length > 0 || ["paga", "paga_parcial"].includes(invoice.estado);
   const formatInvoiceAmount = (value: string | number) =>
     Number(value).toLocaleString("pt-PT", {
       minimumFractionDigits: 0,
@@ -85,6 +90,9 @@ export default async function InvoicePage({
             canProforma={canProforma}
             canDefinitiva={canDefinitiva}
             canAnular={canAnular}
+            canDelete={canDelete}
+            hasPayments={hasPayments}
+            invoiceLabel={invoice.numero ? `a factura ${invoiceNumber(invoice.numero)}` : "este rascunho"}
             pdfUrl={`/api/invoices/pdf/${id}`}
             clientEmail={invoice.client?.email ?? undefined}
           />
