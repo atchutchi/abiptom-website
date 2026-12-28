@@ -7,6 +7,7 @@ import { listClients } from "@/core/lib/clients/actions";
 import { listInvoices } from "@/core/lib/invoices/actions";
 import {
   invoiceFiltersToSearchParams,
+  invoiceStatesForList,
   normalizeInvoiceFilters,
   type RawInvoiceFilters,
 } from "@/core/lib/invoices/filters";
@@ -39,11 +40,7 @@ export default async function InvoicesPage({
   const rawFilters = await searchParams;
   const normalizedFilters = normalizeInvoiceFilters(rawFilters);
   const isVencidas = normalizedFilters.vencidas === true;
-  const estadoFilter = isVencidas
-    ? undefined
-    : normalizedFilters.estado
-      ? normalizedFilters.estado
-      : (["proforma", "definitiva", "paga_parcial", "paga"] as InvoiceState[]);
+  const estadoFilter = invoiceStatesForList(normalizedFilters);
 
   const [facturas, clientes, projectos] = await Promise.all([
     listInvoices({ ...normalizedFilters, estado: estadoFilter }),

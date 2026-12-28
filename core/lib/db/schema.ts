@@ -343,6 +343,7 @@ export const invoices = pgTable("invoices", {
     onDelete: "set null",
   }),
   enviadaEm: timestamp("enviada_em", { withTimezone: true }),
+  estornadaEm: timestamp("estornada_em", { withTimezone: true }),
   createdBy: uuid("created_by").references(() => users.id, {
     onDelete: "set null",
   }),

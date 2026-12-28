@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { and, eq, gte, inArray, lte, type SQL } from "drizzle-orm";
+import { and, eq, gte, inArray, isNull, lte, type SQL } from "drizzle-orm";
 import { withAuthenticatedDb } from "@/core/lib/db";
 import { authorizeRoles } from "@/core/lib/auth/authorization";
 import { getRequestIp } from "@/core/lib/auth/request-security";
@@ -8,7 +8,7 @@ import {
   buildInvoiceExportRows,
   createInvoiceExportWorkbook,
 } from "@/core/lib/invoices/export";
-import { normalizeInvoiceFilters } from "@/core/lib/invoices/filters";
+import { invoiceStatesForList, normalizeInvoiceFilters } from "@/core/lib/invoices/filters";
 import { consumeRateLimit } from "@/core/lib/security/rate-limit-db";
 import { recordSecurityEvent } from "@/core/lib/security/events";
 
@@ -63,9 +63,7 @@ export async function GET(req: NextRequest) {
   });
 
   const rows = await withAuthenticatedDb(user, async (db) => {
-    const conditions: SQL[] = [];
-
-    if (filters.estado?.length) conditions.push(inArray(invoices.estado, filters.estado));
+    const conditions: SQL[] = [inArray(invoices.estado, invoiceStatesForList(filters))];
     if (filters.clientId) conditions.push(eq(invoices.clientId, filters.clientId));
     if (filters.projectId) conditions.push(eq(invoices.projectId, filters.projectId));
     if (filters.numero) conditions.push(eq(invoices.numero, filters.numero));
@@ -77,12 +75,10 @@ export async function GET(req: NextRequest) {
     if (filters.dataFim) conditions.push(lte(invoices.dataEmissao, filters.dataFim));
     if (filters.vencidas) {
       const hoje = new Date().toISOString().split("T")[0];
-      conditions.push(
-        inArray(invoices.estado, ["definitiva", "paga_parcial"]),
-        lte(invoices.dataVencimento, hoje),
-      );
+      conditions.push(lte(invoices.dataVencimento, hoje));
     }
     if (filters.pagoInicio || filters.pagoFim) {
+      conditions.push(isNull(invoices.estornadaEm));
       const paymentConditions: SQL[] = [];
       if (filters.pagoInicio) {
         paymentConditions.push(gte(invoicePayments.data, filters.pagoInicio));

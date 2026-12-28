@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, gte, inArray, lte } from "drizzle-orm";
+import { and, eq, gte, inArray, isNull, lte } from "drizzle-orm";
 import { dbAdmin, withAuthenticatedDb } from "@/core/lib/db";
 import {
   clients,
@@ -236,7 +236,12 @@ async function computeMonthlyProfitLoss(
       taxaCambio: invoicePayments.taxaCambio,
     })
     .from(invoicePayments)
-    .where(and(gte(invoicePayments.data, start), lte(invoicePayments.data, end)));
+    .innerJoin(invoices, eq(invoices.id, invoicePayments.invoiceId))
+    .where(and(
+      gte(invoicePayments.data, start),
+      lte(invoicePayments.data, end),
+      isNull(invoices.estornadaEm),
+    ));
 
   const recebido = pagamentosDoMes.reduce(
     (sum, payment) =>

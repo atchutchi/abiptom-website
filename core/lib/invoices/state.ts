@@ -3,8 +3,9 @@ import type { InvoiceState } from "@/core/lib/db/schema";
 export const ALLOWED_TRANSITIONS: Record<InvoiceState, InvoiceState[]> = {
   rascunho: ["proforma", "definitiva", "anulada"],
   proforma: ["definitiva", "anulada"],
-  definitiva: ["paga_parcial", "paga", "anulada"],
-  paga_parcial: ["paga", "anulada"],
+  // Only payment registration and the audited CA reversal may change paid states.
+  definitiva: ["anulada"],
+  paga_parcial: [],
   paga: [],
   anulada: [],
 };
