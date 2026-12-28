@@ -35,6 +35,7 @@ export async function GET(
   }
 
   const data = {
+    anulada: invoice.estado === "anulada",
     numero: invoice.numero,
     tipo: (invoice.tipo ?? "definitiva") as "proforma" | "definitiva",
     dataEmissao: invoice.dataEmissao,

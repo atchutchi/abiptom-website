@@ -45,6 +45,9 @@ export async function GET(
   if (!invoice) {
     return new NextResponse("Factura não encontrada", { status: 404 });
   }
+  if (invoice.estornadaEm) {
+    return new NextResponse("Pagamento estornado. Recibo indisponível.", { status: 410 });
+  }
 
   // Total pago considera apenas pagamentos até (e incluindo) este recibo
   const pagamentosOrdenados = invoice.payments ?? [];

@@ -17,6 +17,7 @@ import { InvoiceProjectLinkForm } from "@/core/components/forms/InvoiceProjectLi
 import { Header } from "@/core/components/layout/Header";
 import { getCurrentUser } from "@/core/lib/auth/session";
 import { isOperationAllowed } from "@/core/lib/auth/authorization";
+import { reversalSnapshot } from "@/core/lib/invoices/reversal";
 
 export const metadata = { title: "Factura - ABIPTOM Core" };
 
@@ -31,6 +32,9 @@ export default async function InvoicePage({
   const { dbUser } = await getCurrentUser();
   const canDelete = Boolean(dbUser?.activo && isOperationAllowed("invoicesDelete", dbUser.role));
   const hasPayments = invoice.payments.length > 0 || ["paga", "paga_parcial"].includes(invoice.estado);
+  const reversed = Boolean(invoice.estornadaEm);
+  const canReverse = dbUser?.activo && isOperationAllowed("invoicesReverse", dbUser.role)
+    && !reversed && invoice.payments.length > 0 && ["paga", "paga_parcial"].includes(invoice.estado);
   const formatInvoiceAmount = (value: string | number) =>
     Number(value).toLocaleString("pt-PT", {
       minimumFractionDigits: 0,
@@ -92,6 +96,11 @@ export default async function InvoicePage({
             canAnular={canAnular}
             canDelete={canDelete}
             hasPayments={hasPayments}
+            reversed={reversed}
+            reversal={canReverse ? {
+              payments: invoice.payments.map(p => `${formatDate(p.data)} · ${formatCurrency(p.valor, p.moeda)}`),
+              snapshot: reversalSnapshot(invoice, invoice.payments),
+            } : undefined}
             invoiceLabel={invoice.numero ? `a factura ${invoiceNumber(invoice.numero)}` : "este rascunho"}
             pdfUrl={`/api/invoices/pdf/${id}`}
             clientEmail={invoice.client?.email ?? undefined}
@@ -204,7 +213,7 @@ export default async function InvoicePage({
 
           {invoice.payments.length > 0 && (
             <div className="space-y-3">
-              <h2 className="font-medium">Pagamentos recebidos</h2>
+              <h2 className="font-medium">{reversed ? "Pagamentos estornados" : "Pagamentos recebidos"}</h2>
               <div className="rounded-lg border border-border overflow-hidden">
                 <table className="w-full text-sm">
                   <thead className="bg-muted/50">
@@ -227,18 +236,18 @@ export default async function InvoicePage({
                           {formatCurrency(p.valor, p.moeda)}
                         </td>
                         <td className="px-4 py-2 text-right">
-                          <a
+                          {reversed ? "Estornado" : <a
                             href={`/api/invoices/payments/${p.id}/receipt`}
                             className="text-primary hover:underline text-xs"
                           >
                             PDF
-                          </a>
+                          </a>}
                         </td>
                         <td className="px-4 py-2 text-right">
-                          <InvoicePaymentDateEditor
+                          {invoice.estado === "anulada" ? "Só leitura" : <InvoicePaymentDateEditor
                             paymentId={p.id}
                             initialDate={p.data}
-                          />
+                          />}
                         </td>
                       </tr>
                     ))}

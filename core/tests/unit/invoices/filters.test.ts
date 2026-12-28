@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { normalizeInvoiceFilters } from "@/core/lib/invoices/filters";
+import { invoiceStatesForList, normalizeInvoiceFilters } from "@/core/lib/invoices/filters";
+
+describe("listagem e exportação de facturas", () => {
+  it("só inclui anuladas quando o utilizador pede o histórico", () => {
+    expect(invoiceStatesForList(normalizeInvoiceFilters({}))).toEqual([
+      "proforma", "definitiva", "paga_parcial", "paga",
+    ]);
+    expect(invoiceStatesForList(normalizeInvoiceFilters({ estado: "anulada" }))).toEqual(["anulada"]);
+    expect(invoiceStatesForList(normalizeInvoiceFilters({ vencidas: "1" }))).toEqual([
+      "definitiva", "paga_parcial",
+    ]);
+  });
+});
 
 describe("normalizeInvoiceFilters", () => {
   it("calcula o ultimo dia real do mes seleccionado", () => {

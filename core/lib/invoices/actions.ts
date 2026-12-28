@@ -7,11 +7,13 @@ import {
   invoiceItems,
   invoicePayments,
   projects,
+  salaryPeriodProjects,
+  salaryPeriods,
   type Currency,
   type InvoiceState,
   type InvoiceType,
 } from "@/core/lib/db/schema";
-import { eq, and, desc, gte, lte, inArray, type SQL } from "drizzle-orm";
+import { eq, and, desc, gte, isNull, lte, inArray, ne, notExists, or, type SQL } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/core/lib/auth/actions";
 import { isOperationAllowed } from "@/core/lib/auth/authorization";
@@ -19,6 +21,8 @@ import { insertAuditLog } from "@/core/lib/db/audit";
 import { headers } from "next/headers";
 import { sql } from "drizzle-orm";
 import { canTransition } from "./state";
+import { reversalSnapshot, type ReversalRequest } from "./reversal";
+import { getRequestIp } from "@/core/lib/auth/request-security";
 import { toCurrencyStorageString, toFiniteNumber, toXofInteger } from "@/core/lib/utils/money";
 
 // ─── Schemas ────────────────────────────────────────────────────────────────
@@ -127,6 +131,7 @@ export async function listInvoices(filters?: {
   if (filters?.dataFim)
     conditions.push(lte(invoices.dataEmissao, filters.dataFim));
   if (filters?.pagoInicio || filters?.pagoFim) {
+    conditions.push(isNull(invoices.estornadaEm));
     const paymentConditions: SQL[] = [];
     if (filters.pagoInicio)
       paymentConditions.push(gte(invoicePayments.data, filters.pagoInicio));
@@ -347,8 +352,15 @@ export async function transitionInvoice(
   const [updated] = await dbAdmin
     .update(invoices)
     .set(updates)
-    .where(eq(invoices.id, invoiceId))
+    .where(and(
+      eq(invoices.id, invoiceId),
+      eq(invoices.estado, invoice.estado),
+      isNull(invoices.estornadaEm),
+      notExists(dbAdmin.select({ id: invoicePayments.id }).from(invoicePayments)
+        .where(eq(invoicePayments.invoiceId, invoiceId))),
+    ))
     .returning();
+  if (!updated) return { error: "Factura alterada ou com pagamentos. Actualiza a página." };
 
   const hdrs = await headers();
   await insertAuditLog({
@@ -382,51 +394,55 @@ export async function registerPayment(
   if (!parsed.success)
     return { error: parsed.error.issues[0]?.message ?? "Dados inválidos" };
 
-  const invoice = await dbAdmin.query.invoices.findFirst({
-    where: eq(invoices.id, invoiceId),
-    with: { payments: true },
+  const result = await dbAdmin.transaction(async tx => {
+    const [invoice] = await tx.select().from(invoices)
+      .where(eq(invoices.id, invoiceId)).limit(1).for("update");
+    if (!invoice) return { error: "Factura não encontrada" };
+    if (invoice.estornadaEm || !["definitiva", "paga_parcial"].includes(invoice.estado))
+      return { error: "Factura não está em estado pagável" };
+
+    const payments = await tx.query.invoicePayments.findMany({
+      where: eq(invoicePayments.invoiceId, invoiceId),
+    });
+    const paymentValue =
+      parsed.data.moeda === "XOF"
+        ? toXofInteger(parsed.data.valor)
+        : toFiniteNumber(parsed.data.valor);
+
+    await tx.insert(invoicePayments).values({
+      invoiceId,
+      data: parsed.data.data,
+      valor: toCurrencyStorageString(paymentValue, parsed.data.moeda),
+      moeda: parsed.data.moeda,
+      taxaCambio: String(parsed.data.taxaCambio),
+      referencia: parsed.data.referencia,
+      metodo: parsed.data.metodo,
+      notas: parsed.data.notas,
+      registadoPor: dbUser.id,
+    });
+
+    // Determina novo estado
+    const totalPago =
+      payments.reduce(
+        (s, p) =>
+          s + (p.moeda === "XOF" ? toXofInteger(p.valor) : toFiniteNumber(p.valor)),
+        0
+      ) + paymentValue;
+    const newState: InvoiceState =
+      totalPago >=
+      (invoice.moeda === "XOF"
+        ? toXofInteger(invoice.total)
+        : toFiniteNumber(invoice.total))
+        ? "paga"
+        : "paga_parcial";
+
+    await tx
+      .update(invoices)
+      .set({ estado: newState })
+      .where(eq(invoices.id, invoiceId));
+    return { success: true };
   });
-  if (!invoice) return { error: "Factura não encontrada" };
-  if (!["definitiva", "paga_parcial"].includes(invoice.estado))
-    return { error: "Factura não está em estado pagável" };
-
-  const paymentValue =
-    parsed.data.moeda === "XOF"
-      ? toXofInteger(parsed.data.valor)
-      : toFiniteNumber(parsed.data.valor);
-
-  await dbAdmin.insert(invoicePayments).values({
-    invoiceId,
-    data: parsed.data.data,
-    valor: toCurrencyStorageString(paymentValue, parsed.data.moeda),
-    moeda: parsed.data.moeda,
-    taxaCambio: String(parsed.data.taxaCambio),
-    referencia: parsed.data.referencia,
-    metodo: parsed.data.metodo,
-    notas: parsed.data.notas,
-    registadoPor: dbUser.id,
-  });
-
-  // Determina novo estado
-  const totalPago =
-    (invoice.payments ?? []).reduce(
-      (s, p) =>
-        s + (p.moeda === "XOF" ? toXofInteger(p.valor) : toFiniteNumber(p.valor)),
-      0
-    ) + paymentValue;
-  const newState: InvoiceState =
-    totalPago >=
-    (invoice.moeda === "XOF"
-      ? toXofInteger(invoice.total)
-      : toFiniteNumber(invoice.total))
-      ? "paga"
-      : "paga_parcial";
-
-  await dbAdmin
-    .update(invoices)
-    .set({ estado: newState })
-    .where(eq(invoices.id, invoiceId));
-
+  if (result.error) return result;
   revalidatePath(`/admin/invoices/${invoiceId}`);
   revalidatePath("/admin/invoices");
   return { success: true };
@@ -451,23 +467,35 @@ export async function updateInvoicePayment(
   });
   if (!payment) return { error: "Pagamento não encontrado" };
 
-  await dbAdmin
-    .update(invoicePayments)
-    .set({ data: parsed.data.data })
-    .where(eq(invoicePayments.id, paymentId));
-
   const hdrs = await headers();
-  await insertAuditLog({
-    userId: dbUser.id,
-    acao: "update_payment_date",
-    entidade: "invoice_payments",
-    entidadeId: paymentId,
-    dadosAntes: { data: payment.data },
-    dadosDepois: { data: parsed.data.data },
-    ip: hdrs.get("x-forwarded-for") ?? undefined,
-    userAgent: hdrs.get("user-agent") ?? undefined,
-  });
+  const result = await dbAdmin.transaction(async tx => {
+    const [invoice] = await tx.select().from(invoices)
+      .where(eq(invoices.id, payment.invoiceId)).limit(1).for("update");
+    if (!invoice || invoice.estornadaEm || invoice.estado === "anulada") {
+      return { error: "Não é possível alterar pagamentos de facturas anuladas." };
+    }
+    const current = await tx.query.invoicePayments.findFirst({
+      where: and(eq(invoicePayments.id, paymentId), eq(invoicePayments.invoiceId, invoice.id)),
+    });
+    if (!current) return { error: "Pagamento não encontrado" };
+    await tx
+      .update(invoicePayments)
+      .set({ data: parsed.data.data })
+      .where(eq(invoicePayments.id, paymentId));
 
+    await insertAuditLog({
+      userId: dbUser.id,
+      acao: "update_payment_date",
+      entidade: "invoice_payments",
+      entidadeId: paymentId,
+      dadosAntes: { data: current.data },
+      dadosDepois: { data: parsed.data.data },
+      ip: hdrs.get("x-forwarded-for") ?? undefined,
+      userAgent: hdrs.get("user-agent") ?? undefined,
+    }, tx);
+    return { success: true };
+  });
+  if (result.error) return result;
   revalidatePath(`/admin/invoices/${payment.invoiceId}`);
   revalidatePath("/admin/invoices");
   return { success: true };
@@ -507,10 +535,12 @@ export async function updateInvoiceProject(
     }
   }
 
-  await dbAdmin
+  const [linked] = await dbAdmin
     .update(invoices)
     .set({ projectId: parsed.data.projectId })
-    .where(eq(invoices.id, invoiceId));
+    .where(and(eq(invoices.id, invoiceId), ne(invoices.estado, "anulada")))
+    .returning({ id: invoices.id });
+  if (!linked) return { error: "Factura indisponível ou anulada." };
 
   const hdrs = await headers();
   await insertAuditLog({
@@ -526,6 +556,76 @@ export async function updateInvoiceProject(
 
   revalidatePath(`/admin/invoices/${invoiceId}`);
   revalidatePath("/admin/invoices");
+  return { success: true };
+}
+
+const reversalSchema = z.object({
+  motivo: z.string().trim().min(5).max(500),
+  semRecebimento: z.literal(true),
+  snapshot: z.string().min(1).max(100000),
+});
+
+export async function reversePaidInvoice(invoiceId: string, input: ReversalRequest) {
+  const { user, dbUser } = await getCurrentUser();
+  if (!user || !dbUser?.activo) return { error: "Não autenticado" };
+  if (!isOperationAllowed("invoicesReverse", dbUser.role)) return { error: "Sem permissão" };
+  if (!z.string().uuid().safeParse(invoiceId).success) return { error: "Factura inválida" };
+  const parsed = reversalSchema.safeParse(input);
+  if (!parsed.success) return { error: "Indica o motivo e confirma que não entrou dinheiro." };
+
+  const hdrs = await headers();
+  try {
+    const result = await dbAdmin.transaction(async tx => {
+      const [invoice] = await tx.select().from(invoices)
+        .where(eq(invoices.id, invoiceId)).limit(1).for("update");
+      if (!invoice) return { error: "Factura não encontrada." };
+      if (invoice.estornadaEm || !["paga", "paga_parcial"].includes(invoice.estado)) {
+        return { error: "Esta factura já não está em condições de ser estornada." };
+      }
+      const payments = await tx.select().from(invoicePayments)
+        .where(eq(invoicePayments.invoiceId, invoiceId)).for("update");
+      if (!payments.length || parsed.data.snapshot !== reversalSnapshot(invoice, payments)) {
+        return { error: "Os dados da factura ou dos pagamentos mudaram. Actualiza a página e volta a verificar." };
+      }
+
+      // Payroll snapshots store totals by project, without individual payment IDs.
+      if (invoice.projectId) {
+        const months = [...new Set(payments.map(p => p.data.slice(0, 7)))];
+        const [period] = await tx.select({ id: salaryPeriods.id })
+          .from(salaryPeriodProjects)
+          .innerJoin(salaryPeriods, eq(salaryPeriods.id, salaryPeriodProjects.periodId))
+          .where(and(
+            eq(salaryPeriodProjects.projectId, invoice.projectId),
+            or(...months.map(month => and(
+              eq(salaryPeriods.ano, Number(month.slice(0, 4))),
+              eq(salaryPeriods.mes, Number(month.slice(5))),
+            ))),
+          )).limit(1);
+        if (period) return { error: "O projecto consta de uma folha salarial no mês do pagamento. Revê a folha antes de estornar." };
+      }
+
+      const now = new Date();
+      await tx.update(invoices).set({ estado: "anulada", estornadaEm: now, updatedAt: now })
+        .where(eq(invoices.id, invoiceId));
+      await insertAuditLog({
+        userId: dbUser.id, acao: "anular_factura_estornar_pagamentos",
+        entidade: "invoices", entidadeId: invoiceId,
+        dadosAntes: { ...invoice, payments },
+        dadosDepois: {
+          estado: "anulada", numero: invoice.numero, estornadaEm: now,
+          motivo: parsed.data.motivo, semRecebimento: true, pagamentosEstornados: payments.map(p => p.id),
+        },
+        ip: getRequestIp(hdrs), userAgent: hdrs.get("user-agent") ?? undefined,
+      }, tx);
+      return { success: true };
+    }, { isolationLevel: "read committed" });
+    if (result.error) return { error: result.error };
+  } catch {
+    return { error: "Não foi possível confirmar o estorno. Actualiza a página antes de tentar novamente." };
+  }
+  for (const path of ["/admin/invoices", `/admin/invoices/${invoiceId}`, "/admin/dashboard", "/admin/reports", "/admin/salary", "/admin/projects"]) {
+    revalidatePath(path);
+  }
   return { success: true };
 }
 
@@ -556,7 +656,7 @@ async function deleteInvoice(
       const payment = await tx.query.invoicePayments.findFirst({
         where: eq(invoicePayments.invoiceId, invoiceId), columns: { id: true },
       });
-      if (payment || invoice.estado === "paga" || invoice.estado === "paga_parcial") {
+      if (payment || invoice.estornadaEm || invoice.estado === "paga" || invoice.estado === "paga_parcial") {
         return { error: "Não é possível eliminar uma factura com pagamentos registados." };
       }
       const items = await tx.query.invoiceItems.findMany({

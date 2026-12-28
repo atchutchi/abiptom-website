@@ -5,7 +5,9 @@ import { Button } from "@/core/components/ui/button";
 import {
   transitionInvoice,
   deleteInvoicePermanently,
+  reversePaidInvoice,
 } from "@/core/lib/invoices/actions";
+import { InvoiceReversal } from "./InvoiceReversal";
 import { useRouter } from "next/navigation";
 import { sendInvoiceEmail } from "@/core/lib/email/actions";
 import type { InvoiceState } from "@/core/lib/db/schema";
@@ -20,6 +22,8 @@ interface Props {
   canDelete: boolean;
   hasPayments: boolean;
   invoiceLabel: string;
+  reversal?: { payments: string[]; snapshot: string };
+  reversed?: boolean;
   pdfUrl: string;
   clientEmail?: string;
 }
@@ -33,6 +37,8 @@ export default function InvoiceActions({
   canDelete,
   hasPayments,
   invoiceLabel,
+  reversal,
+  reversed,
   pdfUrl,
   clientEmail,
 }: Props) {
@@ -117,7 +123,7 @@ export default function InvoiceActions({
           </Button>
         )}
 
-        {canAnular && estado !== "rascunho" && (
+        {canAnular && !hasPayments && estado !== "rascunho" && (
           <Button
             variant="destructive"
             onClick={() => transition("anulada")}
@@ -128,7 +134,15 @@ export default function InvoiceActions({
           </Button>
         )}
 
-        {canDelete && (
+        {reversal && !reversed && (
+          <InvoiceReversal key={reversal.snapshot} label={invoiceLabel} {...reversal}
+            onReverse={async request => {
+              const result = await reversePaidInvoice(invoiceId, request);
+              if ("success" in result) router.refresh();
+              return result;
+            }} />
+        )}
+        {canDelete && !reversal && !reversed && (
           <Button variant="destructive" onClick={handleDelete} disabled={pending || hasPayments}
             aria-describedby={hasPayments ? "invoice-delete-blocked" : undefined}>
             <Trash2 className="size-4" />
@@ -137,7 +151,12 @@ export default function InvoiceActions({
         )}
       </div>
 
-      {canDelete && hasPayments && (
+      {reversed && (
+        <p role="status" className="text-sm text-muted-foreground">
+          Factura anulada e pagamentos estornados. Os valores ficam no histórico e estão excluídos dos totais.
+        </p>
+      )}
+      {canDelete && hasPayments && !reversal && !reversed && (
         <p id="invoice-delete-blocked" className="text-sm text-muted-foreground">
           A eliminação está bloqueada porque esta factura tem pagamentos registados.
         </p>

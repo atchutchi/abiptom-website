@@ -182,6 +182,7 @@ Local articles are defined in `lib/data/published-blog-posts.ts`, with the partn
 - **Dark frosted interface** with shared components, charts and a wider Users table
 - **Account activation controls** in user management, subject to the existing permissions
 - **Permanent invoice deletion** restricted to active `ca` users, with explicit confirmation. Invoices with recorded payments or a paid state cannot be deleted. The invoice and its line items are retained in the audit log in the same transaction as deletion, and invoice numbers are never reset or reused
+- **Paid invoice correction** for active `ca` users only. When the entire invoice was issued in error and no money was received, the operator confirms the mistake and gives a reason. The invoice and all payments remain available as history. The reversal and audit entry commit together. Reversed amounts are excluded from billing, receipts, cash flow and new payroll imports. Existing payroll snapshots are not recalculated. Apply `core/lib/db/migrations/20261214_invoice_reversal.sql` before deploying this version. Historical cancellations are not automatically treated as reversals.
 - **Separate layouts and styles** for the public website and Core, with independent Tailwind compilation
 - **Separate service configuration** for public-site and Core Supabase connections. Existing databases and records are reused
 - **Review mode** disables real login, writes, scheduled jobs and Core database access in local reviews and Vercel Preview deployments

@@ -12,6 +12,12 @@ const VALID_STATES: InvoiceState[] = [
 const VALID_TYPES: InvoiceType[] = ["proforma", "definitiva"];
 const VALID_CURRENCIES: Currency[] = ["XOF", "EUR", "USD"];
 
+// Keep the default invoice list and its Excel export in sync.
+export function invoiceStatesForList(filters: NormalizedInvoiceFilters): InvoiceState[] {
+  if (filters.vencidas) return ["definitiva", "paga_parcial"];
+  return filters.estado ?? ["proforma", "definitiva", "paga_parcial", "paga"];
+}
+
 export type RawInvoiceFilters = {
   estado?: string;
   clientId?: string;

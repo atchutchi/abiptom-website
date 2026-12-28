@@ -248,6 +248,7 @@ const styles = StyleSheet.create({
 export interface InvoicePDFData {
   numero: number | null;
   tipo: "proforma" | "definitiva";
+  anulada?: boolean;
   dataEmissao: string;
   dataVencimento?: string | null;
   moeda: string;
@@ -288,7 +289,7 @@ function formatDate(d: string): string {
 }
 
 export function InvoicePDF({ data }: { data: InvoicePDFData }) {
-  const tipoLabel =
+  const tipoLabel = data.anulada ? "FACTURA ANULADA" :
     data.tipo === "proforma" ? "FACTURA PROFORMA" : "FACTURA DEFINITIVA";
   const numLabel = data.numero
     ? String(data.numero).padStart(5, "0")
